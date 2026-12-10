@@ -7,6 +7,7 @@ import { colours } from '../theme';
  * Expo Router turns each file in this folder into a screen.
  * This file joins those screens in a stack, like a pile of cards.
  * The home screen is index.tsx. The second screen is learn.tsx.
+ * The grown-up screen is grown-ups.tsx. That screen checks the parent gate itself.
  */
 export default function RootLayout() {
   return (
@@ -23,6 +24,7 @@ export default function RootLayout() {
       >
         <Stack.Screen name="index" options={{ title: 'Home' }} />
         <Stack.Screen name="learn" options={{ title: 'Learn' }} />
+        <Stack.Screen name="grown-ups" options={{ title: 'Grown-ups' }} />
       </Stack>
     </>
   );

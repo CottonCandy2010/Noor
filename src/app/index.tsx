@@ -23,6 +23,13 @@ export default function HomeScreen() {
       >
         <Text style={styles.buttonText}>See the next screen</Text>
       </Pressable>
+      <Pressable
+        accessibilityRole="button"
+        onPress={() => router.navigate('/grown-ups')}
+        style={({ pressed }) => [styles.grownUps, pressed && styles.pressed]}
+      >
+        <Text style={styles.grownUpsText}>Grown-ups</Text>
+      </Pressable>
     </View>
   );
 }
@@ -76,6 +83,16 @@ const styles = StyleSheet.create({
     color: colours.indigo,
     fontSize: 18,
     fontWeight: '700',
+    textAlign: 'center',
+  },
+  grownUps: {
+    marginTop: 28,
+    minHeight: 44,
+    justifyContent: 'center',
+  },
+  grownUpsText: {
+    color: colours.gold,
+    fontSize: 16,
     textAlign: 'center',
   },
 });
