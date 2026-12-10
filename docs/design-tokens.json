@@ -1,5 +1,5 @@
 {
-  "$comment": "Noor design tokens. Source: Noor Design System page in Notion (https://app.notion.com/p/4321e73cf4d18132945beaf981576f08), version 1, 10 Dec 2026. Sizes are in px as written on the Notion page (density-independent points in React Native).",
+  "$comment": "Noor design tokens. Source of truth: docs/brand-guide.md and docs/design-tokens.json, version 1, 10 Dec 2026. Design notes are kept in the team's private workspace. Sizes are in px (density-independent points in React Native).",
   "color": {
     "brand": {
       "indigo": "#242C79",

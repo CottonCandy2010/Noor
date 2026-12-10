@@ -2,7 +2,7 @@
 
 Version 1, 10 December 2026. Status: draft, waiting for Edhita's approval.
 
-Source of truth: the [Noor Design System](https://app.notion.com/p/4321e73cf4d18132945beaf981576f08) page in Notion (Bot Studio / ♡ Design). All colours, fonts and sizes in this guide come from that page. If the two ever differ, the Notion page wins.
+Source of truth: this guide (`docs/brand-guide.md`) and [`docs/design-tokens.json`](design-tokens.json). Design notes are kept in the team's private workspace.
 
 For coders: the same values are in [`docs/design-tokens.json`](design-tokens.json), ready to import.
 
