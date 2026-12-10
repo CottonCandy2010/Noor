@@ -2,21 +2,52 @@
 """Builds the Noor home screen mockups (HTML -> PNG with headless Chrome).
 Run from anywhere:  python3 build_mockups.py
 Needs: google-chrome, and the Baloo Bhaijaan 2 font (OFL) at ./fonts/BalooBhaijaan2.ttf
-(downloaded on first run). All art is original SVG. Avatar art is a PLACEHOLDER.
+(downloaded from a pinned google/fonts commit and checked with SHA-256). All art is original SVG. Avatar art is a PLACEHOLDER.
 Sample numbers in the mockups (stars, progress) are SAMPLE DATA only.
 """
-import os, subprocess, urllib.request, pathlib
+import hashlib, os, subprocess, urllib.request, pathlib
 
 HERE = pathlib.Path(__file__).resolve().parent
 OUT = HERE.parent                      # docs/design/mockups
 SRC = HERE                              # source folder
 FONT = SRC / "fonts" / "BalooBhaijaan2.ttf"
-FONT_URL = "https://github.com/google/fonts/raw/main/ofl/baloobhaijaan2/BalooBhaijaan2%5Bwght%5D.ttf"
+FONT_COMMIT = "d3d979f3d55ff92d8c696a63f337defb5c84f64e"
+FONT_URL = (
+    "https://github.com/google/fonts/raw/"
+    + FONT_COMMIT
+    + "/ofl/baloobhaijaan2/BalooBhaijaan2%5Bwght%5D.ttf"
+)
+FONT_SHA256 = "3e9f07fbc796c0ddcb3e6e0aa26f9c86741d9f5b7f5cb72f4ed3c06e55a19336"
+
+def require_font_sha256(path):
+    """Stop if the font file is missing or is not the pinned file."""
+    if not path.is_file():
+        raise SystemExit(f"error: Baloo Bhaijaan 2 is missing: {path}")
+    digest = hashlib.sha256()
+    with open(path, "rb") as handle:
+        for chunk in iter(lambda: handle.read(65536), b""):
+            digest.update(chunk)
+    got = digest.hexdigest()
+    if got != FONT_SHA256:
+        raise SystemExit(
+            "error: Baloo Bhaijaan 2 SHA-256 mismatch\n"
+            f"  file     {path}\n"
+            f"  expected {FONT_SHA256}\n"
+            f"  got      {got}\n"
+            f"  source   {FONT_URL}"
+        )
 
 def ensure_font():
     FONT.parent.mkdir(exist_ok=True)
     if not FONT.exists():
-        urllib.request.urlretrieve(FONT_URL, FONT)
+        partial = FONT.with_name(FONT.name + ".partial")
+        try:
+            urllib.request.urlretrieve(FONT_URL, partial)
+        except Exception as e:
+            raise SystemExit(f"error: could not download Baloo Bhaijaan 2 from {FONT_URL}: {e}")
+        require_font_sha256(partial)
+        partial.replace(FONT)
+    require_font_sha256(FONT)
 
 C = dict(indigo="#242C79", pressed="#191F55", tint="#E5E6EF", mid="#D3D5E4",
          gold="#FED14B", deep="#F8B830", glow="#FEFAC2", bg="#FFFEF0", text="#101436",
@@ -288,7 +319,7 @@ def sheet(items):
 
 def shoot(html_name, png_name, w, h):
     # --force-device-scale-factor=2 gives a sharp PNG (2x pixels of the 390x844 layout)
-    subprocess.run(["google-chrome","--headless=new","--no-sandbox","--disable-gpu","--hide-scrollbars",
+    subprocess.run(["google-chrome","--headless=new","--disable-gpu","--hide-scrollbars",
         "--force-device-scale-factor=2","--default-background-color=FFFFFFFF",f"--window-size={w},{h}",
         f"--screenshot={OUT/png_name}", f"file://{SRC/html_name}"], check=True,
         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
