@@ -6,6 +6,8 @@ This repository holds the starter app. It is built with Expo (React Native and T
 
 The app collects no data. It has no ads, no tracking and no links that leave the app.
 
+The iOS bundle id and the Android package name are placeholders (`com.example.noor`). Edhita will choose the real names.
+
 ## Run the app
 
 You need Node.js 22.
@@ -33,6 +35,22 @@ You can also start the web version directly:
 npm run web
 ```
 
+Before you start the app, tell the Expo tool not to send usage data. Set `EXPO_NO_TELEMETRY` to `1`.
+
+On a Mac or Linux:
+
+```bash
+export EXPO_NO_TELEMETRY=1
+```
+
+On Windows PowerShell:
+
+```powershell
+$env:EXPO_NO_TELEMETRY = "1"
+```
+
+The checks on GitHub already set this.
+
 ## Check the code
 
 ```bash
@@ -50,8 +68,12 @@ npm test
 - `src/theme.ts` holds the colours. Blue, indigo and gold only. Do not add green.
 - `src/app/index.tsx` is the home screen.
 - `src/app/learn.tsx` is the second screen.
+- `src/app/grown-ups.tsx` is the screen for parents and carers. It checks the parent gate itself, so a direct link still shows the gate.
+- `src/parent-gate.tsx` is that gate.
 - `src/app/_layout.tsx` joins the screens so you can move between them.
-- `tests/home-screen.test.tsx` is the test for the home screen.
+- `tests/home-screen.test.tsx` checks the home screen.
+- `tests/grown-ups-screen.test.tsx` checks that a direct open shows the gate, not the notes.
+- `docs/security/T9-dev-dependency-advisories.md` records the decision to stay on Expo SDK 58.
 
 ## Colours
 
