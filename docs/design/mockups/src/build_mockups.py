@@ -30,6 +30,10 @@ ICONS = {
  "lock": '<rect x="12" y="28" width="40" height="28" rx="8" fill="currentColor"/><path d="M20 28v-7a12 12 0 0 1 24 0v7" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><circle cx="32" cy="42" r="4" fill="var(--cut)"/>',
  "star": '<path d="M32 5l7.4 15.6 17 2.2-12.5 11.7 3.2 16.9L32 43l-15.1 8.4 3.2-16.9L7.6 22.8l17-2.2z" fill="currentColor" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/>',
  "speaker": '<path d="M8 24h10l14-11v38L18 40H8a3 3 0 0 1-3-3V27a3 3 0 0 1 3-3z" fill="currentColor"/><path d="M41 22c4 4 4 16 0 20M48 15c8 8 8 26 0 34" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>',
+ "tileaudio": '<path d="M12 8h40a8 8 0 0 1 8 8v24a8 8 0 0 1-8 8H30L18 58v-10h-6a8 8 0 0 1-8-8V16a8 8 0 0 1 8-8z" fill="currentColor"/><path d="M27 20l17 10-17 10z" fill="var(--cut)"/>',
+ "readscreen": '<rect x="8" y="5" width="34" height="54" rx="6" fill="currentColor"/><path d="M15 17h20M15 27h20M15 37h13" stroke="var(--cut)" stroke-width="4.5" stroke-linecap="round"/><path d="M48 22c4 4 4 16 0 20M56 15c8 8 8 26 0 34" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>',
+ "soundon": '<circle cx="32" cy="32" r="29" fill="none" stroke="currentColor" stroke-width="4"/><path d="M14 25h8l11-9v32l-11-9h-8a2 2 0 0 1-2-2V27a2 2 0 0 1 2-2z" fill="currentColor"/><path d="M40 24c3 3 3 13 0 16M46 18c6 6 6 22 0 28" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>',
+ "soundoff": '<circle cx="32" cy="32" r="29" fill="none" stroke="currentColor" stroke-width="4"/><path d="M14 25h8l11-9v32l-11-9h-8a2 2 0 0 1-2-2V27a2 2 0 0 1 2-2z" fill="currentColor"/><path d="M40 25l12 14M52 25L40 39" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/>',
  "tick": '<path d="M13 34l13 13 26-28" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>',
  "chev": '<path d="M24 12l20 20-20 20" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>',
  "retry": '<path d="M50 32a18 18 0 1 1-6-13.4M50 8v14H36" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>',
@@ -88,12 +92,23 @@ def status(dark=False):
     return f'<div class="status {"dark" if dark else ""}"><span>09:41</span><span>●●● 100%</span></div>'
 
 # ---------------------------------------------------------------- 3-5
+
+def top_controls(lock_size, read_size, lock_top, read_top, read_right):
+    """Padlock in the top-trailing corner (plain, tint). 'Read this screen aloud' button to its left."""
+    return f'''<div class="round tint" style="right:16px;top:{lock_top}px;width:{lock_size}px;height:{lock_size}px">{icon('lock',int(lock_size*0.55),cut=C['mid'])}</div>
+<div class="round indigo" style="right:{read_right}px;top:{read_top}px;width:{read_size}px;height:{read_size}px">{icon('readscreen',int(read_size*0.58))}</div>'''
+
+def badge(kind):
+    fill = C['indigo'] if kind=='gold' else C['glow']
+    ink = C['gold'] if kind=='gold' else C['indigo']
+    return f'''<div class="abs" style="right:12px;top:12px;width:48px;height:48px;border-radius:50%;background:{fill};display:flex;align-items:center;justify-content:center">{icon('tileaudio',32,color=ink,cut=fill)}</div>'''
+
 def tile_345(key, x, y, kind, label, ar):
     return f'''<div class="tile {kind}" style="left:{x}px;top:{y}px;width:167px;height:252px">
 {icon(key,112,cut=(C['indigo'] if kind=='indigo' else C['gold']))}
 <div class="h lbl" style="font-size:28px;margin-top:14px">{label}</div>
 <div class="ar" style="font-size:24px;margin-top:2px;opacity:.95">{ar}</div>
-<div class="abs" style="right:12px;top:12px;opacity:.9">{icon('speaker',32)}</div>
+{badge(kind)}
 </div>'''
 
 def home_345():
@@ -101,14 +116,13 @@ def home_345():
 <div class="glow" style="left:-60px;top:-80px;width:360px;height:360px"></div>
 {status()}
 <div class="round" style="left:20px;top:61px;width:88px;height:88px;border:4px solid {C['indigo']};overflow:hidden;background:{C['glow']}">{avatar(80)}</div>
-<div class="abs h" style="left:122px;top:76px;font-size:36px;color:{C['indigo']}">Salaam!</div>
-<div class="abs ar" style="left:122px;top:116px;font-size:26px;color:{C['indigo']};direction:ltr">السلام عليكم</div>
-<div class="round indigo" style="right:20px;top:61px;width:88px;height:88px">{icon('speaker',52)}</div>
+<div class="abs h" style="left:118px;top:76px;font-size:32px;color:{C['indigo']}">Salaam!</div>
+<div class="abs ar" style="left:118px;top:114px;font-size:24px;color:{C['indigo']};direction:ltr">السلام عليكم</div>
+{top_controls(48,56,81,77,76)}
 {tile_345('avatar',20,176,'gold','Me','أنا')}
 {tile_345('learn',203,176,'indigo','Learn','تعلّم')}
 {tile_345('play',20,444,'indigo','Play','العب')}
 {tile_345('listen',203,444,'gold','Listen','استمع')}
-<div class="round tint" style="left:159px;top:722px;width:72px;height:72px">{icon('lock',40,cut=C['mid'])}</div>
 </div>'''
 
 # ---------------------------------------------------------------- 6-8
@@ -126,7 +140,7 @@ def home_678():
 <div class="round" style="left:20px;top:61px;width:72px;height:72px;border:3px solid {C['indigo']};overflow:hidden">{avatar(66)}</div>
 <div class="abs h" style="left:106px;top:68px;font-size:32px;color:{C['indigo']}">Salaam!</div>
 <div class="abs" style="left:106px;top:104px;font-size:20px;font-weight:700">What shall we do?</div>
-<div class="round indigo" style="right:20px;top:69px;width:56px;height:56px">{icon('speaker',34)}</div>
+{top_controls(48,56,73,69,80)}
 
 <div class="card" style="left:20px;top:152px;width:350px;height:88px;background:{C['indigo']};box-shadow:0 6px 0 {C['pressed']}">
  <div class="abs" style="left:18px;top:16px">{icon('star',56,color=C['gold'])}</div>
@@ -139,8 +153,6 @@ def home_678():
 {tile_678('play',20,462,'indigo','Play','Fun games')}
 {tile_678('listen',203,462,'gold','Listen','Hear it')}
 
-<div class="pill sec" style="left:20px;top:690px;width:220px;height:64px;font-size:22px;font-family:'Baloo Bhaijaan 2'"><span style="display:flex">{icon('speaker',30,cut=C['mid'])}</span>Hear this page</div>
-<div class="round tint" style="right:20px;top:690px;width:64px;height:64px">{icon('lock',34,cut=C['mid'])}</div>
 </div>'''
 
 # ---------------------------------------------------------------- 9-12
@@ -160,8 +172,8 @@ def home_912():
 {status()}
 <div class="round" style="left:20px;top:59px;width:60px;height:60px;border:3px solid {C['indigo']};overflow:hidden">{avatar(54)}</div>
 <div class="abs h" style="left:94px;top:62px;font-size:28px;color:{C['indigo']}">Salaam!</div>
-<div class="abs" style="left:94px;top:92px;font-size:18px;font-weight:700">Pick something to explore.</div>
-<div class="round tint" style="right:20px;top:65px;width:48px;height:48px">{icon('lock',26,cut=C['mid'])}</div>
+<div class="abs" style="left:94px;top:92px;font-size:18px;font-weight:700;width:150px;line-height:1.1">Pick something to explore.</div>
+{top_controls(48,48,65,65,80)}
 
 <div class="card" style="left:20px;top:136px;width:350px;height:112px;background:{C['indigo']};box-shadow:0 6px 0 {C['pressed']}">
  <div class="abs" style="left:18px;top:18px">{icon('star',44,color=C['gold'])}</div>
@@ -215,7 +227,7 @@ def state_error():
 {status()}
 <div class="round" style="left:20px;top:61px;width:88px;height:88px;border:4px solid {C['indigo']};background:{C['indigo']}">{icon('star',54,color=C['gold'])}</div>
 <div class="abs h" style="left:122px;top:76px;font-size:36px;color:{C['indigo']}">Salaam!</div>
-<div class="round indigo" style="right:20px;top:61px;width:88px;height:88px">{icon('speaker',52)}</div>
+{top_controls(48,56,81,77,76)}
 {tile_345('avatar',20,176,'gold','Me','أنا')}
 {tile_345('learn',203,176,'indigo','Learn','تعلّم')}
 {tile_345('play',20,444,'indigo','Play','العب')}
@@ -232,8 +244,8 @@ def state_empty():
 {status()}
 <div class="round" style="left:20px;top:59px;width:60px;height:60px;border:3px solid {C['indigo']};overflow:hidden">{avatar(54)}</div>
 <div class="abs h" style="left:94px;top:62px;font-size:28px;color:{C['indigo']}">Salaam!</div>
-<div class="abs" style="left:94px;top:92px;font-size:18px;font-weight:700">Pick something to explore.</div>
-<div class="round tint" style="right:20px;top:65px;width:48px;height:48px">{icon('lock',26,cut=C['mid'])}</div>
+<div class="abs" style="left:94px;top:92px;font-size:18px;font-weight:700;width:150px;line-height:1.1">Pick something to explore.</div>
+{top_controls(48,48,65,65,80)}
 <div class="card" style="left:20px;top:136px;width:350px;height:112px;background:{C['indigo']};box-shadow:0 6px 0 {C['pressed']}">
  <div class="abs" style="left:18px;top:18px">{icon('star',44,color=C['gold'],extra='opacity:.45')}</div>
  <div class="abs h" style="left:72px;top:14px;font-size:28px;color:{C['gold']}">0 stars</div>
@@ -253,7 +265,7 @@ def state_success():
 <div class="round" style="left:20px;top:61px;width:72px;height:72px;border:3px solid {C['indigo']};overflow:hidden">{avatar(66)}</div>
 <div class="abs h" style="left:106px;top:68px;font-size:32px;color:{C['indigo']}">Salaam!</div>
 <div class="abs" style="left:106px;top:104px;font-size:20px;font-weight:700">What shall we do?</div>
-<div class="round indigo" style="right:20px;top:69px;width:56px;height:56px">{icon('speaker',34)}</div>
+{top_controls(48,56,73,69,80)}
 <div class="card" style="left:20px;top:152px;width:350px;height:88px;background:{C['indigo']};box-shadow:0 0 0 6px {C['glow']},0 0 30px 10px {C['gold']}">
  <div class="abs" style="left:18px;top:16px">{icon('star',56,color=C['gold'])}</div>
  <div class="abs h" style="left:88px;top:12px;font-size:32px;color:{C['gold']}">13 stars</div>
