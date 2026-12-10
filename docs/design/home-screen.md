@@ -239,6 +239,7 @@ Font sizes must follow the phone's "larger text" setting, **including above 130%
 6. The **same gate** is used for every age band, for **Reset Noor on this device** and for **any outside link**.
 7. There is **no PIN in v1**. The button stays small and not eye-catching.
 8. The **first-run age choice is outside the gate**. **Changing the age band later** is behind the gate.
+9. **Deep links:** every grown-up screen **checks the gate itself when it opens**, so a deep link (for example `noor://grown-ups`) cannot skip it. (PR #16 §3b, commit `182845f`.)
 
 **The Grown-ups button:**
 - Position: **top-trailing corner** for every age band, including 3-5. Never bottom centre. In the mockups it is the top-right circle (top-left in Arabic).
@@ -559,6 +560,7 @@ Made at 390 x 844 phone size, saved at 2x pixels (780 x 1688) so they look sharp
 - [ ] No streaks, timers, shop, outside links, ads or data collection.
 - [ ] Works with reduce-motion on.
 - [ ] Age band is stored on the device only.
+- [ ] Every grown-up screen checks the gate itself when it opens, so a deep link (for example `noor://grown-ups`) cannot skip it (PR #16 §3b, `182845f`).
 - [ ] Edhita has approved the design (issue #7).
 
 ## 16. Open questions for PM (all marked [PLACEHOLDER] above)
