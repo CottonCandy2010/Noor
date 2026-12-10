@@ -1,0 +1,62 @@
+{
+  "$comment": "Noor design tokens. Source: Noor Design System page in Notion (https://app.notion.com/p/4321e73cf4d18132945beaf981576f08), version 1, 10 Dec 2026. Sizes are in px as written on the Notion page (density-independent points in React Native).",
+  "color": {
+    "brand": {
+      "indigo": "#242C79",
+      "indigoPressed": "#191F55",
+      "indigoTintLight": "#E5E6EF",
+      "indigoTintMid": "#D3D5E4",
+      "gold": "#FED14B",
+      "goldDeep": "#F8B830",
+      "starGlowCream": "#FEFAC2",
+      "background": "#FFFEF0",
+      "textDark": "#101436",
+      "white": "#FFFFFF"
+    },
+    "semantic": {
+      "successBackground": "#CFEAF7",
+      "successText": "#0E4F6E",
+      "warningBackground": "#FFF1C9",
+      "warningText": "#242C79",
+      "errorBackground": "#FBDCE4",
+      "errorText": "#8E1E45",
+      "disabledBackground": "#C9CAD3",
+      "disabledText": "#101436"
+    }
+  },
+  "font": {
+    "heading": "Baloo Bhaijaan 2",
+    "button": "Baloo Bhaijaan 2",
+    "arabic": "Baloo Bhaijaan 2",
+    "body": "Nunito",
+    "arabicLong": "Noto Naskh Arabic",
+    "licence": "SIL Open Font Licence (OFL)"
+  },
+  "fontSize": {
+    "absoluteMinimum": 18,
+    "age3to5": { "body": 24, "heading": 36, "buttonLabel": 28 },
+    "age6to8": { "body": 20, "heading": 32, "buttonLabel": 24 },
+    "age9to12": { "body": 18, "heading": 28, "buttonLabel": 20 }
+  },
+  "tapTarget": {
+    "absoluteMinimum": 48,
+    "gapBetweenButtons": 8,
+    "age3to5": { "minimum": 72, "mainButtonHeight": 88 },
+    "age6to8": { "minimum": 56, "mainButtonHeight": 64 },
+    "age9to12": { "minimum": 48, "mainButtonHeight": 56 }
+  },
+  "focus": {
+    "outlineColor": "#FED14B",
+    "outlineWidth": 3,
+    "outlineGap": 2
+  },
+  "icon": {
+    "touchAreaMinimum": 48,
+    "artSizeMin": 32,
+    "artSizeMax": 40
+  },
+  "rules": {
+    "neverGreenInUI": true,
+    "noGoldTextOnLightBackground": true
+  }
+}
