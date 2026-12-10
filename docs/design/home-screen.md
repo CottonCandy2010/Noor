@@ -233,7 +233,7 @@ Font sizes must follow the phone's "larger text" setting, **including above 130%
 **The gate, step by step (same for every age band):**
 1. **Hold** the small, plain **Grown-ups** padlock for **3 seconds** while a ring fills around it. **A tap does nothing.**
 2. Then show a **random multiplication written in words**: a number from **13 to 49** times a number from **6 to 9**. Example: "Type the answer to thirty-eight times seven". The answer is typed on an **on-screen, in-app number pad**. **A new question each time.**
-3. **Never** show, speak or hint the answer. Screen readers read **only the question**.
+3. **Noor never** shows, speaks or hints at the answer, and never says a partial answer is "close". The question itself can be read aloud. A screen reader may read each digit as it is typed.
 4. After **3 wrong answers**, there is a **60-second wait** with the calm line **"Please ask a grown-up to try again in a minute"**. There is **no ticking countdown**. The wait **survives an app restart**.
 5. **Ask again** after leaving the Grown-ups area, and after the app goes to the background.
 6. The **same gate** is used for every age band, for **Reset Noor on this device** and for **any outside link**.
@@ -248,8 +248,13 @@ Font sizes must follow the phone's "larger text" setting, **including above 130%
 
 **Hold ring:** a 4px gold ring `#FED14B` drawn around the padlock that fills clockwise over 3 seconds while the finger is down. Gold on the cream background is faint, so the ring sits on a thin indigo track (2px) so the filling can be seen. Reduce motion: the ring still fills, because it shows progress, but nothing else moves.
 
-**Accessible alternative to the hold [FLAGGED FOR SECURITY TO CONFIRM]:**
-A hold is hard for switch-control and some screen-reader users. Proposed alternative: with a screen reader or switch control on, the Grown-ups button offers an action called **"Grown-ups: hold to open"**. The user activates it **twice, with the second activation between 2 and 4 seconds after the first**. One activation, or two too close together, does nothing. Then the question appears as normal. This keeps a deliberate action. **Security Analyst to confirm or change this.**
+**Screen reader and switch control (Security Analyst, final):**
+When a screen reader or switch control is on, **activating the padlock opens the question straight away**. There is no hold for these users. The earlier idea of activating twice, 2 to 4 seconds apart, is **removed**.
+
+**Answer secrecy (Security Analyst, final):**
+- When a screen reader is on, it **may read each digit as it is typed**.
+- **Noor itself never speaks, shows or hints at the answer**, and never says whether a partial answer is "close".
+- The **question itself can be read aloud**.
 
 **Number pad:**
 - **On-screen, in-app number pad** with keys 0-9 and delete. **No system keyboard.** No suggestions, no autofill, no predictive text.
@@ -276,14 +281,14 @@ A hold is hard for switch-control and some screen-reader users. Proposed alterna
 
 | State | What is shown | What happens |
 |---|---|---|
-| **Idle** | Plain padlock in the top-trailing corner. | A tap does nothing. No sound, no message. |
+| **Idle** | Plain padlock in the top-trailing corner. | A tap does nothing. No sound, no message. With a screen reader or switch control on, activating the padlock opens the question straight away. |
 | **Hold in progress** | The gold ring fills around the padlock over 3 seconds. | If the finger stays down for 3 seconds, the question screen opens with a new question. |
 | **Hold released early** | The ring empties at once. The padlock looks idle again. | Nothing opens. No message. The next hold starts from empty. |
 | **Question** | Friendly line, new worded question, empty answer box, in-app number pad, **Check**, **Back**. | Screen-reader focus goes to the question. |
-| **Typing** | Digits appear in the box. | Delete removes the last digit. |
+| **Typing** | Digits appear in the box. | Delete removes the last digit. A screen reader may read each digit as it is typed. Noor does not say if the digits are right or close. |
 | **Empty Check** | **Check** does nothing if the box is empty. | No error message, so it is not a hint. |
-| **Wrong answer (1st or 2nd)** | Calm line: "That is not right. Here is a new question." A new random question. The box is cleared. | No count of tries is shown. No buzzer sound. |
-| **Wrong answer (3rd): lockout** | The question screen is replaced by the calm line **"Please ask a grown-up to try again in a minute"** and a **Back** button to home. No number, no ticking countdown, no scary wording. | The padlock does nothing for 60 seconds. |
+| **Wrong answer (1st or 2nd)** | Calm line: **"That is not right. Please try again."** A **new** random question every time. The box is cleared. | No count of tries is shown. No buzzer sound. No hint about how close the answer was. |
+| **Wrong answer (3rd): lockout** | Instead of a new question, the question screen is replaced by the calm line **"Please ask a grown-up to try again in a minute"** and a **Back** button to home. No number, no ticking countdown, no scary wording. | The padlock does nothing for 60 seconds. |
 | **Lockout, padlock held** | Nothing happens. The ring does not fill. | The calm line is shown again if the child is on the lockout screen. |
 | **Restart during lockout** | After the app is closed and opened again, the 60-second wait is still running if it has not finished. The padlock still does nothing until it ends. | Only the end time of the wait is kept on the device. Nothing else is stored. |
 | **Wait over** | The padlock works again. | A new hold and a new question are needed. |
@@ -294,10 +299,10 @@ A hold is hard for switch-control and some screen-reader users. Proposed alterna
 
 **Accessibility:**
 - The question is real text, not an image.
-- Screen-reader label for the question: the question words only, for example "Type the answer to thirty-eight times seven." **Never** the answer.
-- Answer box label: "Answer. Numbers only." Do not say if it is right until **Check** is pressed.
+- Screen-reader label for the question: the question words, for example "Type the answer to thirty-eight times seven." The question may be read aloud. **Never** the answer.
+- Answer box label: "Answer. Numbers only." The screen reader may read each digit as it is typed. Do not say whether the typed answer is right or close.
 - Number pad keys: "One", "Two" ... "Zero", "Delete".
-- Grown-ups button label: "Grown-ups. Press and hold for three seconds." For screen-reader and switch users, see the alternative above **[FLAGGED FOR SECURITY TO CONFIRM]**.
+- Grown-ups button label: "Grown-ups. Press and hold for three seconds." With a screen reader or switch control on, the label is "Grown-ups. Opens a grown-up question." and activating it opens the question straight away.
 - Hold progress: the ring is visual only. Do not announce every step. Announce "Opening grown-ups" when the hold completes.
 - Lockout message uses a "polite" live region. Do not announce a time.
 - Tap targets: padlock 48px, number pad keys 56px, buttons 48px or more.
@@ -382,10 +387,10 @@ Reached only after the gate (section 9.6). It is for grown-ups, so text can be s
 | **Play tile / row** | Plays "Play", then opens the Play screen **[PLACEHOLDER]**. |
 | **Listen tile / row** | Plays "Listen", then opens the Listen screen **[PLACEHOLDER]**. |
 | **Read this screen aloud** (header) | Reads the whole screen out loud: "Salaam! Tap a picture." Then the four names. Tap again to stop. It never loops. |
-| **Padlock (Grown-ups), tap** | Nothing happens. |
+| **Padlock (Grown-ups), tap** | Nothing happens. **Exception:** with a screen reader or switch control on, activating the padlock opens the question straight away (unless a lockout is running). |
 | **Padlock (Grown-ups), hold 3 seconds** | The ring fills. If held for 3 seconds, the question screen opens with a new worded multiplication (section 9.6). If released early, the ring empties and nothing opens. During a lockout, nothing happens. |
-| **Gate: number pad keys** | Adds a digit to the answer box. Delete removes the last digit. Key presses are never logged. |
-| **Gate: Check** | Checks the typed number. Right: the Grown-ups area opens. Wrong: new question and a calm line. Third wrong: 60-second lockout with "Please ask a grown-up to try again in a minute". |
+| **Gate: number pad keys** | Adds a digit to the answer box. Delete removes the last digit. Key presses are never logged. A screen reader may read each digit as it is typed. |
+| **Gate: Check** | Checks the typed number. Right: the Grown-ups area opens. Wrong (1st or 2nd): a new question, the box is cleared, and the line "That is not right. Please try again." Third wrong: 60-second lockout with "Please ask a grown-up to try again in a minute". |
 | **Gate: Back** | Returns to the home screen. |
 | **Grown-ups area: Reset Noor on this device** | Opens the first confirm dialog (section 9.8). |
 | **First confirm: Cancel** | Closes the dialog. Nothing is cleared. |
@@ -537,12 +542,13 @@ Made at 390 x 844 phone size, saved at 2x pixels (780 x 1688) so they look sharp
 - [ ] Releasing the hold early empties the ring and opens nothing.
 - [ ] The question is a number from **13 to 49** times a number from **6 to 9**, written in words, with a new question each time.
 - [ ] The answer is typed on an **in-app number pad**. No system keyboard, no suggestions or autofill, and key presses are never logged.
-- [ ] The answer is never shown, spoken or hinted, including by screen readers.
+- [ ] Noor never shows, speaks or hints at the answer, and never says a partial answer is "close". The question may be read aloud. A screen reader may read each digit as it is typed.
 - [ ] After 3 wrong answers there is a **60-second wait** with "Please ask a grown-up to try again in a minute". No ticking countdown. The wait survives an app restart.
 - [ ] The gate is asked again after leaving the Grown-ups area and after the app goes to the background.
 - [ ] The same gate is used for every age band, for Reset and for any outside link. There is no PIN in v1.
 - [ ] The first-run age choice has no gate. Changing the age band later is behind the gate.
-- [ ] The hold has an accessible alternative for switch and screen-reader users, and Security has confirmed it.
+- [ ] With a screen reader or switch control on, activating the padlock opens the question straight away. There is no "activate twice" step.
+- [ ] After a wrong answer (1st or 2nd) a new question appears, the box is cleared, and the line "That is not right. Please try again." is shown. After the 3rd wrong try the 60-second wait message is shown instead.
 - [ ] "Reset Noor on this device" is only reachable after the gate, and has **two confirm steps**. The second screen says "This deletes everything on this device. It cannot be undone." with a clear Cancel.
 - [ ] Reset clears the age band, avatar, stars and progress, settings, downloaded or cached content and local logs. It keeps the gate's 60-second wait. It goes back to first run. It works offline.
 - [ ] Reset has success and error states, and the error state clears nothing.
