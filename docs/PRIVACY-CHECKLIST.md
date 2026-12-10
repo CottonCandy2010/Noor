@@ -70,16 +70,18 @@ Noor is for ages 3 to 12, so all of these apply.
 
 **Why.** Apple's Kids Category rule (App Review Guideline 1.3) says links out of the app, purchases and other distractions must sit behind a parental gate. The Children's Code wants high privacy by default (standard 7), no nudges (standard 13) and age-appropriate parental controls (standard 11). A parental gate is not the same as verifiable parental consent under COPPA. It only stops a child wandering into the grown-up area.
 
+**Why this level.** The gate stops young children reaching grown-up screens by accident or by casual tapping. It is not a lock. A determined older child with a calculator may pass it. That is accepted because the grown-up area holds only settings, outside links and delete, and Noor has no purchases, chat or personal data. A harder question would shut out many adults. Before launch, try it with a small group of adults and, only with their parents' consent, a few 10 to 12-year-olds. Change the numbers if most children pass. This gate is deliberately not adult-level for ages 9 to 12. That is acceptable only while the grown-up area has no purchases and no outside links except Noor's own privacy notice. If in-app purchases, subscriptions or any other outside links are ever added, this becomes a blocker. The gate must then be replaced with a stronger check and reviewed again.
+
 **What goes behind the gate.** Settings. Any outside link (including support, the website, social media and "rate this app"). Any purchase or subscription. "Delete all data". Anything for parents only.
 
 **What stays outside the gate.** All learning content. Privacy is high by default, so the child area is safe without the gate.
 
 **How the gate works.** One design for every age band, and for the home screen.
-- Step 1, hold: the child-area "Grown-ups" button must be held for 3 seconds, with a ring that fills while held. A tap does nothing.
+- Step 1, hold: the child-area "Grown-ups" button must be held for 3 seconds, with a ring that fills while held. When VoiceOver, TalkBack, Switch Control or Voice Control is on, activating the Grown-ups button opens the question straight away, with no hold. The question can be read aloud. Typed digits may be read back by the screen reader. Noor never speaks, shows or hints the answer.
 - The Grown-ups button sits in a top corner (top-trailing) for every age band, away from the main buttons. Not bottom centre, where young children tap most.
 - Step 2, question: then show a random multiplication, written in words. Use a two-digit number from 13 to 49 times a one-digit number from 6 to 9. For example: "Type the answer to thirty-eight times seven". No addition or subtraction questions. Make a new question each time. Never show, speak or hint the answer. Screen readers read the question only.
 - Use an on-screen number pad inside the app, not the phone keyboard. No suggestions or autofill. Never log key presses.
-- Wrong answers: after 3 wrong answers, close the gate and wait 60 seconds before it can be tried again. Show a calm line ("Please ask a grown-up to try again in a minute"), with no ticking countdown. Save the wait time on the device so closing and reopening the app does not skip it.
+- Wrong answers: after 3 wrong answers, close the gate and wait 60 seconds before it can be tried again. Show a calm line ("Please ask a grown-up to try again in a minute"), with no ticking countdown. Save the wait time on the device so closing and reopening the app does not skip it. The count of wrong answers is saved on the device with the wait. It carries across attempts and app restarts and resets only after a right answer or a finished wait. A wrong answer always brings a new question. If the device clock goes backwards, the wait starts again. Reinstalling skips the wait, but it also deletes all Noor's data, so nothing is gained. This is accepted as Low.
 - Session: the gate opens the grown-up area only. Ask again after leaving the grown-up area or when the app goes into the background.
 - Every grown-up screen checks the gate itself when it opens, so a deep link (for example `noor://grown-ups`) cannot skip it.
 - No PIN in the first version. A 4-digit PIN can be guessed too quickly, so it is left out. If one is ever added, it needs at least 6 digits, a slow salted hash (for example PBKDF2 or Argon2) in secure storage, the same wait after wrong tries, and a new security review.
@@ -90,16 +92,31 @@ A parental gate only stops young children wandering in. It is not parental conse
 
 **What the child sees.** A friendly line such as "This part is for grown-ups. Ask a grown-up to help." No pressure and no tricks to make them try again.
 
+**Gate accessibility.**
+- VoiceOver, TalkBack, Switch Control and Voice Control: activating the button opens the question with no hold.
+- Number pad: every key has a clear accessibility label ("seven", "delete", "done"), large targets of at least 44 by 44 points, and good contrast. Typed digits may be read back, but the answer is never spoken or hinted.
+- Languages: the question and messages are translated with the app's language. Numbers in words follow that language.
+- Dyscalculia and other access needs: some grown-ups may not manage mental maths, so they need other routes. Deleting everything by uninstalling Noor (all data is on the device) and a project contact email are listed in the privacy notice and store listing. The gate never blocks a grown-up's right to delete.
+- The wrong-answer line and the wait message are announced to screen readers.
+
 **What 'Delete all data' clears.** It clears everything Noor keeps on the device: the age band, avatar choices, stars and progress, settings, downloaded or cached content, and local logs. Then Noor returns to first run. It keeps only the gate's 60-second wait time, so a reset cannot skip the wait. It works offline. It needs a second confirm screen ("This deletes everything on this device. It cannot be undone.") with a clear Cancel. No server copy exists today. If one is ever added, it must be deleted too.
 
+**Delete outside the gate.** Grown-ups who cannot use the gate can delete everything by uninstalling Noor, because all data is kept on the device. The privacy notice and store listing must say this, and give a project contact email for help. It must never be a personal address.
+
 **Design and test checks.**
-- [ ] The "Grown-ups" button must be held for 3 seconds. A tap does nothing.
+- [ ] The "Grown-ups" button must be held for 3 seconds. When VoiceOver, TalkBack, Switch Control or Voice Control is on, activating it opens the question straight away, with no hold.
+- [ ] With those tools on, the question can be read aloud. Typed digits may be read back. Noor never speaks, shows or hints the answer.
+- [ ] Every number-pad key has a clear label ("seven", "delete", "done"), a target of at least 44 by 44 points, and good contrast.
+- [ ] The question and messages follow the app's language. Numbers in words follow that language.
+- [ ] Screen readers announce the wrong-answer line and the wait message.
 - [ ] The Grown-ups button sits in a top corner (top-trailing), away from the main buttons. It is not at the bottom centre.
 - [ ] The question uses a two-digit number from 13 to 49 times a one-digit number from 6 to 9. There is no addition or subtraction.
 - [ ] A new question appears each time.
 - [ ] The answer is never shown, spoken or hinted.
 - [ ] The answer is entered on an on-screen number pad inside the app. There are no suggestions, autofill, or logged key presses.
 - [ ] After 3 wrong answers, the 60-second wait still applies if the app is closed and opened again.
+- [ ] The wrong-answer count is saved with the wait. It carries across attempts and restarts, and resets only after a right answer or a finished wait.
+- [ ] A wrong answer always brings a new question.
 - [ ] A deep link to each grown-up screen shows the gate.
 - [ ] The first-run age choice sits outside the gate. Changing the age band later is behind the gate.
 - [ ] Every outside link, purchase and setting opens only after the gate.
@@ -108,6 +125,8 @@ A parental gate only stops young children wandering in. It is not parental conse
 - [ ] "Delete all data" keeps the 60-second wait, so a reset cannot skip it.
 - [ ] "Delete all data" shows a second confirm screen ("This deletes everything on this device. It cannot be undone.") with a clear Cancel.
 - [ ] "Delete all data" works offline. If a server copy is ever added, that copy is deleted too.
+- [ ] The privacy notice and store listing say that uninstalling Noor deletes everything, and they give a project contact email that is not a personal address.
+- [ ] The gate does not block a grown-up's right to delete.
 
 Sources: Apple App Review Guidelines 1.3 and 5.1.4 (https://developer.apple.com/app-store/review/guidelines/); ICO Children's Code standards 7, 11 and 13 (https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/childrens-information/childrens-code-guidance-and-resources/age-appropriate-design-a-code-of-practice-for-online-services/code-standards/).
 
@@ -147,7 +166,7 @@ Source: ICO, "Code standards". Noor's own status is in `docs/SECURITY.md`, secti
 | ☐ | 14 | Connected toys and devices | Not used in Noor. |
 | ☐ | 15 | Online tools | Easy ways to delete data and report concerns. |
 
-**Extra UK law:** the Data (Use and Access) Act 2025 added a rule to UK GDPR Article 25 (in force from 5 February 2026). When designing an online service likely to be accessed by children, we must think about "children's higher protection matters": how best to protect and support children, and that children may be less aware of data risks and have different needs at different ages.
+**Extra UK law:** the Data (Use and Access) Act 2025 received Royal Assent on 19 June 2025. Section 81 adds a rule to UK GDPR Article 25. It was not in force at Royal Assent. It came into force on 5 February 2026. Source: https://www.legislation.gov.uk/ukpga/2025/18 When designing an online service likely to be accessed by children, we must think about "children's higher protection matters": how best to protect and support children, and that children may be less aware of data risks and have different needs at different ages.
 
 ## 6. UK GDPR basics
 
@@ -172,7 +191,7 @@ COPPA covers children under 13. Noor is for ages 3 to 12, so it applies if Noor 
 | ☐ | **Verifiable parental consent** is got before collecting, using or sharing any personal information from a child. | § 312.3(b); § 312.5(a) |
 | ☐ | If Noor collects no personal information from children, we record that, so we can show why consent is not needed. | § 312.5(a) (our reading) |
 | ☐ | **Direct notice to parents:** if we collect personal information, we tell the parent directly what we collect, use and share. | § 312.4(b), (c) |
-| ☐ | **Online notice:** put the privacy notice link in the grown-up area, behind the gate, and on the App Store and Google Play listing pages. No link in the child area. If Noor collects no personal information from children, check whether COPPA's notice rules apply at all; the privacy notice is still needed for the stores. | § 312.4(d) |
+| ☐ | **Online notice:** the full privacy notice is shown inside the app as a plain text screen, with no outside links. It can be reached from the first-run screen and from About without the gate. The web link to the notice stays behind the gate and on the store listings. Before submission, someone with app store knowledge should confirm this meets Apple 5.1.1(i) and the Kids rule 1.3. If Noor collects no personal information from children, check whether COPPA's notice rules apply at all; the privacy notice is still needed for the stores. | § 312.4(d) |
 | ☐ | **Retention:** a written data retention policy, and no keeping child data forever. It is included in the online notice. | § 312.10; § 312.4(d)(2) |
 | ☐ | **Parent rights:** a parent can review their child's data and ask for it to be deleted. | § 312.6 |
 | ☐ | **No forcing:** we do not make a child give more data than needed to join in an activity. | § 312.3(d) |
@@ -218,7 +237,7 @@ Note: Google's older "Designed for Families" programme was folded into the Googl
 | ☐ | Privacy notice for parents, plus child-friendly wording | Section 6 |
 | ☐ | Retention and deletion rules written down | Sections 1 and 7 |
 | ☐ | List of all SDKs and what data they collect | Section 4 |
-| ☐ | Parent gate tested by a young child (it should stop them) | Section 3 |
+| ☐ | Parent gate tried with adults and, only with their parents' consent, a few 10 to 12-year-olds. Change the numbers if most children pass. | Section 3b |
 | ☐ | Threat model `docs/SECURITY.md` updated | SECURITY.md |
 
 ---
@@ -235,7 +254,7 @@ Opened and checked for this draft:
 - ICO, Right to be informed: https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/individual-rights/individual-rights/right-to-be-informed/
 - ICO, Right to erasure: https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/individual-rights/individual-rights/right-to-erasure/
 - ICO, A guide to the data protection principles: https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/data-protection-principles/a-guide-to-the-data-protection-principles
-- Data (Use and Access) Act 2025, section 81: https://www.legislation.gov.uk/ukpga/2025/18/section-81
+- Data (Use and Access) Act 2025 (Royal Assent 19 June 2025; section 81 in force 5 February 2026): https://www.legislation.gov.uk/ukpga/2025/18
 - eCFR, 16 CFR 312.2 Definitions: https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-312/section-312.2
 - eCFR, 16 CFR 312.3: https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-312/section-312.3
 - eCFR, 16 CFR 312.4 Notice: https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-312/section-312.4
@@ -253,5 +272,5 @@ Opened and checked for this draft:
 ## Things still to check
 
 - **Religious data:** whether saving a child's religious learning as a profile counts as "special category data" under UK GDPR. Not checked in detail.
-- **DUAA 2025:** I checked section 81 only. Other DUAA changes may affect privacy notices and erasure. Some ICO pages say they are "under review" because of the DUAA.
+- **DUAA 2025:** section 81's Royal Assent (19 June 2025) and in-force date (5 February 2026) were checked on the Act page. Other DUAA changes may affect privacy notices and erasure. Some ICO pages say they are "under review" because of the DUAA.
 - **Designed for Families:** the 2022 change was seen in search results only; I did not open the blog post.
