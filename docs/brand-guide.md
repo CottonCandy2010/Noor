@@ -45,6 +45,7 @@ The logo image is on the Notion Design System page. It is not in this repo yet (
 | Success | `#CFEAF7` (teal-blue, derived) | `#0E4F6E` (deep teal-blue) | Many apps use green for "correct". We use a teal-**blue** so we never look green and stay in the blue family. Always pair it with a tick icon and a sound, never colour alone. |
 | Warning / try again | `#FFF1C9` (soft amber, derived) | Indigo `#242C79` | Soft gold-amber stays on brand. Keep wording kind, e.g. "Nearly! Try again." |
 | Error | `#FBDCE4` (light rose, derived) | `#8E1E45` (deep rose) | Rose is clearly different from gold and from green. Use it rarely for children. Prefer gentle wording. |
+| Danger action | `#8E1E45` (deep rose fill) | White `#FFFFFF` | For a destructive action only, such as delete. White on this fill is 8.67:1 (AAA). Always pair it with words, never colour alone. |
 | Disabled | `#C9CAD3` (grey, derived) | Dark Text `#101436` | Neutral, no brand colour, so it looks inactive. |
 
 ### Contrast (WCAG)
@@ -65,6 +66,7 @@ Checked with code (WCAG contrast formula). AA for normal text is 4.5:1. AAA is 7
 | White on Pressed Indigo `#191F55` | 15.35:1 | AAA |
 | Deep teal `#0E4F6E` on Success `#CFEAF7` | 7.10:1 | AAA |
 | Deep rose `#8E1E45` on Error `#FBDCE4` | 6.80:1 | AA |
+| White on Deep rose `#8E1E45` (danger button) | 8.67:1 | AAA |
 | Indigo `#242C79` on Warning `#FFF1C9` | 10.91:1 | AAA |
 | Dark Text `#101436` on Disabled `#C9CAD3` | 10.95:1 | AAA |
 | **Fails:** White on Gold `#FED14B` | 1.45:1 | Fail, do not use |
@@ -110,6 +112,7 @@ Arabic text should be about 10-20% bigger than Latin text at the same role, beca
 | **Primary** | Indigo fill, white or gold label, fully rounded pill shape | Indigo `#242C79` | Pressed Indigo `#191F55`, shrinks slightly | Grey `#C9CAD3` with Dark Text | Spinner or three pulsing gold stars, tap ignored |
 | **Secondary** | Mid Indigo Tint fill, indigo outline 2px, indigo label | `#D3D5E4` | Lighter Indigo Tint `#E5E6EF` | Grey fill, grey outline | Small spinner |
 | **Reward / gold** | Gold fill `#FED14B`, indigo label | Gold | Deep Gold `#F8B830` | Grey | Spinner |
+| **Danger** | Deep rose fill `#8E1E45`, white label, pill shape | Deep rose | Same fill, shrinks slightly | Grey `#C9CAD3` with Dark Text | Spinner, tap ignored |
 | **Icon / audio button** | Round indigo circle with gold speaker icon | Indigo | Pressed Indigo, soft gold glow | Grey | Sound waves animate while playing |
 
 ### Button sizes (tap targets)

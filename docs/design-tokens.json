@@ -20,6 +20,8 @@
       "warningText": "#242C79",
       "errorBackground": "#FBDCE4",
       "errorText": "#8E1E45",
+      "dangerBackground": "#8E1E45",
+      "dangerText": "#FFFFFF",
       "disabledBackground": "#C9CAD3",
       "disabledText": "#101436"
     }
