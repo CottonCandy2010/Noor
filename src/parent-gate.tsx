@@ -1,6 +1,8 @@
 import { useState, type ReactNode } from 'react';
-import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Pressable, StyleSheet, Text, TextInput } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { ScreenScroll } from './screen-scroll';
 import { colours } from './theme';
 
 /**
@@ -22,6 +24,7 @@ type ParentGateProps = {
  * button on the home screen, so a button check is not enough.
  */
 export function ParentGate({ children }: ParentGateProps) {
+  const insets = useSafeAreaInsets();
   const [answer, setAnswer] = useState('');
   const [open, setOpen] = useState(false);
   const [tried, setTried] = useState(false);
@@ -39,7 +42,7 @@ export function ParentGate({ children }: ParentGateProps) {
   }
 
   return (
-    <View style={styles.screen}>
+    <ScreenScroll style={styles.screen} bottomInset={insets.bottom}>
       <Text accessibilityRole="header" style={styles.title}>
         Ask a grown-up
       </Text>
@@ -63,17 +66,13 @@ export function ParentGate({ children }: ParentGateProps) {
       >
         <Text style={styles.buttonText}>Continue</Text>
       </Pressable>
-    </View>
+    </ScreenScroll>
   );
 }
 
 const styles = StyleSheet.create({
   screen: {
-    flex: 1,
     backgroundColor: colours.cream,
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingHorizontal: 24,
   },
   title: {
     color: colours.indigo,

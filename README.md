@@ -66,6 +66,7 @@ npm test
 ## Where things live
 
 - `src/theme.ts` holds the colours. Blue, indigo and gold only. Do not add green.
+- `src/screen-scroll.tsx` centres a screen when it fits, and scrolls when it is too tall.
 - `src/app/index.tsx` is the home screen.
 - `src/app/learn.tsx` is the second screen.
 - `src/app/grown-ups.tsx` is the screen for parents and carers. It checks the parent gate itself, so a direct link still shows the gate.

@@ -1,14 +1,15 @@
 import { router } from 'expo-router';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { ScreenScroll } from '../screen-scroll';
 import { colours } from '../theme';
 
 export default function LearnScreen() {
   const insets = useSafeAreaInsets();
 
   return (
-    <View style={[styles.screen, { paddingBottom: insets.bottom + 24 }]}>
+    <ScreenScroll style={styles.screen} bottomInset={insets.bottom}>
       <Text accessibilityRole="header" style={styles.title}>
         A next step
       </Text>
@@ -24,17 +25,13 @@ export default function LearnScreen() {
       >
         <Text style={styles.buttonText}>Back to home</Text>
       </Pressable>
-    </View>
+    </ScreenScroll>
   );
 }
 
 const styles = StyleSheet.create({
   screen: {
-    flex: 1,
     backgroundColor: colours.cream,
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingHorizontal: 24,
   },
   title: {
     color: colours.indigo,

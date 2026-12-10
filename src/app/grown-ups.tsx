@@ -1,6 +1,8 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { ParentGate } from '../parent-gate';
+import { ScreenScroll } from '../screen-scroll';
 import { colours } from '../theme';
 
 /**
@@ -8,25 +10,23 @@ import { colours } from '../theme';
  * Opening noor://grown-ups still shows the gate, not these notes.
  */
 export default function GrownUpsScreen() {
+  const insets = useSafeAreaInsets();
+
   return (
     <ParentGate>
-      <View style={styles.screen}>
+      <ScreenScroll style={styles.screen} bottomInset={insets.bottom}>
         <Text accessibilityRole="header" style={styles.title}>
           Notes for parents and carers
         </Text>
         <Text style={styles.body}>This area is only for grown-ups.</Text>
-      </View>
+      </ScreenScroll>
     </ParentGate>
   );
 }
 
 const styles = StyleSheet.create({
   screen: {
-    flex: 1,
     backgroundColor: colours.cream,
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingHorizontal: 24,
   },
   title: {
     color: colours.indigo,

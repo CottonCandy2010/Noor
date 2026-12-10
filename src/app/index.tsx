@@ -2,13 +2,14 @@ import { router } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { ScreenScroll } from '../screen-scroll';
 import { colours } from '../theme';
 
 export default function HomeScreen() {
   const insets = useSafeAreaInsets();
 
   return (
-    <View style={[styles.screen, { paddingBottom: insets.bottom + 24 }]}>
+    <ScreenScroll style={styles.screen} bottomInset={insets.bottom}>
       <View style={styles.mark} />
       <Text accessibilityRole="header" style={styles.title}>
         Noor
@@ -30,17 +31,13 @@ export default function HomeScreen() {
       >
         <Text style={styles.grownUpsText}>Grown-ups</Text>
       </Pressable>
-    </View>
+    </ScreenScroll>
   );
 }
 
 const styles = StyleSheet.create({
   screen: {
-    flex: 1,
     backgroundColor: colours.indigo,
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingHorizontal: 24,
   },
   mark: {
     width: 72,
