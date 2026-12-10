@@ -5,6 +5,7 @@
 - **Author:** UI/UX Designer, Noor. **Date:** 10 Dec 2026.
 - **Brand source:** Notion "Noor Design System" (indigo and gold from the ن logo, never green).
 - **Mockups:** `docs/design/mockups/` (see section 14).
+- **Grown-up gate source:** `docs/PRIVACY-CHECKLIST.md` section 3b "Recommended grown-up gate for Noor" (PR #16, branch `docs/privacy-checklist`). In this spec it is called **PR #16 §3b**.
 - **Stack note:** Expo (React Native, TypeScript) is proposed and not yet approved. This spec works in any stack.
 
 Words marked **[PLACEHOLDER]** are not in the repo, the issues or Notion. They are my best guess. The Project Manager (PM) must confirm them before Coder builds.
@@ -31,7 +32,7 @@ Only one destination is confirmed in the repo and issues.
 | Learn | Lessons | **[PLACEHOLDER]** name and screen. PM to confirm what lessons exist. |
 | Play | Games | **[PLACEHOLDER]** PM to confirm if games are in scope. |
 | Listen | Audio (for example duas, nasheeds, stories) | **[PLACEHOLDER]** PM to confirm. Check that all audio is original or properly licensed. |
-| Grown-ups (padlock) | Grown-ups area: change age band, sound on/off | **[PLACEHOLDER]** contents. No outside links allowed. |
+| Grown-ups (padlock) | Grown-up gate (worded sum, section 9.6), then the Grown-ups area (section 9.7): change age band, sound on/off, **Reset Noor on this device** | Gate method is from PR #16 §3b. Other contents are **[PLACEHOLDER]**. No outside links allowed. |
 | Stars | A star count shown on home (6-8 and 9-12) | **[PLACEHOLDER]** needs a reward system. PM to confirm. |
 | Optional challenge (9-12) | A challenge screen | **[PLACEHOLDER]** PM to confirm. |
 
@@ -68,7 +69,7 @@ Common to every band:
 - The child's avatar is shown top left, in a round frame with an indigo ring.
 - A **speaker button** at the top reads the page out loud.
 - The four destinations are always in the same order: **Avatar, Learn, Play, Listen**.
-- A padlock button for Grown-ups. It is **not** at the top, so it is not the first thing a child taps.
+- A padlock button for Grown-ups. It is **not** at the top for 3-5 and 6-8, so it is not the first thing a child taps. It opens the grown-up gate (section 9.6).
 - Keep the safe areas (about 47px top and 34px bottom on a modern iPhone).
 
 ### 4.1 Ages 3-5: pictures and audio
@@ -76,7 +77,7 @@ Goal: no reading needed.
 - **Header (y 61-149):** avatar 88px, then "Salaam!" (36px) with the Arabic below it. Big round speaker button, 88px, on the right.
 - **Grid (y 176-696):** 2 x 2 big tiles, each **167 x 252px**, 16px gap, 20px side margin. Each tile has a **112px picture**, a one-word label (28px) and the Arabic word (24px).
 - **Tile colours:** a chess-board pattern. Avatar and Listen are gold tiles with an indigo 4px outline. Learn and Play are indigo tiles with gold pictures.
-- **Padlock:** 72px round button, centred at the bottom (y 722). It needs a hold (section 10).
+- **Padlock:** 72px round button, centred at the bottom (y 722). A tap opens the grown-up gate (section 9.6).
 - **No** star counter, no progress bars, no numbers.
 - A tiny speaker mark in each tile corner shows "this talks".
 
@@ -104,7 +105,11 @@ Goal: no reading needed.
 | `ProgressCard` | 9-12 | Star count and a bar. |
 | `SectionRow` | 9-12 | Icon tile, title, one-line text, progress bar, chevron. |
 | `ChallengeCard` | 9-12 | Optional. Never has a timer. |
-| `GrownUpsButton` | all bands | Padlock. Opens the hold gate. |
+| `GrownUpsButton` | all bands | Padlock. Opens the grown-up gate (section 9.6). |
+| `GrownUpGate` | on tap of `GrownUpsButton` | Worded sum, number entry, **Check**, **Back**. Section 9.6. |
+| `GrownUpsArea` | after the gate | Settings list with **Reset Noor on this device**. Section 9.7. |
+| `DangerButton` | reset confirm | Deep rose fill `#8E1E45`, white label, pill shape. Used only for the reset action. |
+| `ConfirmDialog` | reset | Heading, what will be cleared, **Cancel** (default focus) and the danger button. |
 | `StatusBanner` | states | Rose (error) or teal-blue (success). Always has an icon and words. |
 | `AgeBandPicker` | first run | Three big pill buttons. |
 
@@ -173,7 +178,7 @@ Font sizes must respect the phone's "larger text" setting up to 130%. At the lar
 - Three pill buttons, 88px high: **Ages 3 to 5**, **Ages 6 to 8**, **Ages 9 to 12**.
 - Small text: "We only keep this choice on this device. No birthday needed. You can change it later in Grown-ups."
 - No sign-up, no name, no email. Tap a pill: the band is saved on the device and the home screen opens with the **default avatar** and a soft "Salaam!" audio.
-- Whether a grown-up gate is needed on this screen is **[PLACEHOLDER]** for Security Analyst. The buttons only pick a size, so the risk is low.
+- The first-run age choice is **not** behind the gate. PR #16 §3b says "all learning content" stays outside the gate, and this choice only picks a size. It is a setting that can be changed later in the Grown-ups area, which is behind the gate. If Security Analyst wants the first-run choice gated too, tell me.
 - **Default avatar:** a friendly paper-doll with default layers. The home screen shows a small gold ring on the avatar button until the child opens the builder for the first time (it stops after one visit, no pulsing).
 
 ### 9.2 Loading
@@ -201,6 +206,114 @@ Font sizes must respect the phone's "larger text" setting up to 130%. At the lar
 - For 3-5, success is audio only ("Well done!") and a gold sparkle on the avatar.
 - Reduce-motion on: no glow animation, just the banner.
 
+### 9.6 Grown-up gate (worded sum)
+
+**Source: PR #16 §3b.** It replaces the old 3-second hold. §3b does not mention a hold, so the hold is **removed completely**. Tapping the Grown-ups button opens the gate at once.
+
+**Rules from §3b (copied in meaning, not changed):**
+- The Grown-ups button is small, in a corner of the home screen, away from the main buttons. It is plain, not bright or animated.
+  - *Mismatch to fix:* in the current mockups the padlock is at the **bottom centre** (3-5) and bottom right (6-8), and **top right** (9-12). The bottom-centre one is not in a corner. I have not moved it yet. Moving it to a bottom corner needs a mockup change. PM and Security Analyst to agree.
+- Tapping it opens a short task a young child cannot easily do but an adult can: a **sum written in words, typed as a number**. Example from §3b: "Type the answer to forty-two minus seventeen". **A new random question each time.**
+- **Do not** show the answer, read the answer aloud, or give hints. Screen-reader labels read the question, never the answer.
+- After **3 wrong answers**, go back to the home screen with a calm message. No timers, no countdowns, no scary wording.
+- **Ask again every time** someone opens the Grown-ups area, and **after the app has been in the background**. Do not "remember" the gate for long.
+- Optional later: a parent PIN, set only once past the gate, stored as a hash in the phone's secure storage. **Not in this design.**
+- The gate works fully offline and sends no data.
+- What the child sees: a friendly line such as **"This part is for grown-ups. Ask a grown-up to help."** No pressure, no tricks to make them try again.
+
+**Layout (390 x 844, same for every age band; the gate is for grown-ups):**
+- Top: back arrow or **Back** button (48px minimum) at the start side.
+- Middle: the friendly line (20px, Nunito bold), then the question (28px, Baloo Bhaijaan 2), for example "Type the answer to forty-two minus seventeen".
+- A number entry box, at least 64px high, showing only the digits typed.
+- A number keypad (0-9, delete). Each key is at least **56 x 56px**, 8px gaps. The phone's own number keyboard may be used instead if it is easier. **[PLACEHOLDER]** Coder's choice; either is fine for the spec.
+- **Check** button: primary indigo pill, 56px high, full width minus 40px margins.
+- **Back** link/button: secondary, 48px high.
+- Colours: background `#FFFEF0`, question indigo `#242C79`, entry box with 2px indigo outline. No gold needed. No animation.
+
+**Question rules (my design, to keep it adult-level and random):**
+- Use two numbers between 11 and 99, written as words in British English ("forty-two", not "42").
+- Use minus or plus. The answer must be a whole number that is zero or more. Do not use times or divide unless Security Analyst agrees.
+- Make a new question every time the gate opens, and after a wrong answer.
+
+**Gate states:**
+
+| State | What is shown | What happens |
+|---|---|---|
+| **Open** | Friendly line, new worded question, empty entry box, keypad, **Check**, **Back**. | Focus goes to the question for screen readers. |
+| **Typing** | Digits appear in the box. | Delete removes the last digit. |
+| **Empty Check** | **Check** does nothing if the box is empty. | No error message, so it is not a hint. |
+| **Wrong answer (1st or 2nd)** | Calm line under the box: "That is not right. Here is a new question." A new random question appears. The box is cleared. | No count of tries is shown. No sound that feels like a buzzer. |
+| **Wrong answer (3rd)** | Go back to the home screen. Calm message there: "This part is for grown-ups. Ask a grown-up to help." | The message goes away by itself after a few seconds or on a tap. It never blocks the tiles. |
+| **Right answer** | The gate closes and the Grown-ups area opens. | Nothing is saved about the answer. |
+| **Back** | Back returns to the home screen. The phone back gesture does the same. | Nothing is saved. |
+| **App goes to background while in the gate or Grown-ups area** | On return, the gate is closed and the child sees the home screen. A new question is needed. | From §3b: the gate resets after the app goes into the background. |
+
+**Accessibility:**
+- The question is real text, not an image, so screen readers can read it.
+- Screen-reader label for the question: the question words only, for example "Type the answer to forty-two minus seventeen. Text field." **Never** include the answer.
+- Entry box label: "Answer. Numbers only." Do not say whether the entry is right until **Check** is pressed.
+- Keypad keys: "One", "Two" ... "Zero", "Delete".
+- **Check**: "Check answer. Button." **Back**: "Back to home. Button."
+- Wrong answer and lock-out messages use a "polite" live region.
+- Tap targets 48px or more; keypad 56px or more.
+- Contrast: indigo text on the background is 12.09:1 (AAA).
+- The gate works without sound. Sound is not needed to pass it.
+- RTL: numbers stay as digits. The keypad layout can stay left to right for digits. Text mirrors.
+
+### 9.7 Grown-ups area
+
+Reached only after the gate (section 9.6). It is for grown-ups, so text can be smaller than the child sizes, but nothing is below 18px.
+
+**Contents:**
+- **Age band:** shows the current band. Tapping opens the three choices (3 to 5, 6 to 8, 9 to 12).
+- **Sound:** on or off.
+- **Reset Noor on this device:** see section 9.8.
+- Other items: **[PLACEHOLDER]**. No outside links, no ads, no purchases, no sign-up.
+
+**Layout:** heading "Grown-ups" (28px), a list of rows (each row at least 56px high), and a **Back** button at the top. At the bottom of the list, a separate group with the reset row, set apart by space.
+
+**States:** normal, and "app went to background" (returns to home and needs the gate again, section 9.6).
+
+### 9.8 Reset Noor on this device
+
+**Where:** a row in the Grown-ups area, which is behind the gate (PR #16 §3b lists "Delete all data" as behind the gate).
+
+**Step 1, the row:** "Reset Noor on this device" with a short line under it: "Clears saved data on this device."
+
+**Step 2, confirm dialog** (opens when the row is tapped):
+- **Heading:** "Reset Noor on this device?"
+- **Text:** "This will clear everything Noor has saved on this device:"
+- **List of what is cleared:**
+  - The age band
+  - The avatar
+  - Stars and progress **[PLACEHOLDER: stars and progress are not confirmed yet]**
+  - Sound setting
+- **Text under the list:** "This cannot be undone. You will need to choose the age band again."
+- Noor keeps no server copy today (the privacy rules say no data collection), so there is nothing else to delete. If a server copy is ever added, the reset must delete it too (PR #16 section 1).
+- **Buttons**, stacked, each 56px high, 16px apart:
+  1. **Cancel**: secondary style (Mid Indigo Tint `#D3D5E4` fill, 2px indigo outline, indigo label). It is **first**, and it gets the **default focus** and is the default action. The phone back gesture and a tap outside the dialog also cancel.
+  2. **Yes, reset Noor**: **danger style**. Deep rose fill `#8E1E45` with a white label. White on deep rose is 8.67:1 (AAA). There is no green or red-orange. The label says the action, not just "OK".
+- The dialog is plain. No scary pictures, no countdown, no "are you sure you really want to" pressure wording.
+
+**Reset states:**
+
+| State | What is shown | Next |
+|---|---|---|
+| **Confirm** | The dialog above. | Cancel: closes, nothing changes, focus returns to the reset row. |
+| **Resetting** | Dialog buttons are disabled. Three soft stars or a small spinner with "Resetting…". | Taps are ignored until it finishes. |
+| **Success** | The dialog closes. The app goes to the **first-run screen** (section 9.1), because the age band is cleared. A teal-blue banner (`#CFEAF7`, text `#0E4F6E`) with a tick: "Noor has been reset on this device." It goes away by itself after 4 seconds. | Grown-up picks the age band again. |
+| **Error** | The dialog stays open. A rose banner (`#FBDCE4`, text `#8E1E45`, rose outline) with a warning icon: "Sorry, Noor could not reset. Nothing was changed." Buttons: **Try again** (primary) and **Cancel** (secondary, default focus). | Try again runs the reset once more. No auto-repeat. |
+| **Partly done** | Treated as an error: say "Nothing was changed" only if that is true. If some data could not be cleared, show "Some data could not be cleared. Please try again." | Try again. **[PLACEHOLDER]** Coder to confirm whether a partial reset can happen. |
+
+**Accessibility:**
+- The dialog is a modal. Screen readers cannot reach what is behind it.
+- When it opens, focus moves to the **heading**, then to **Cancel**.
+- Labels: "Cancel. Button. Closes this and keeps everything." "Yes, reset Noor. Button. Clears all saved data on this device."
+- Success and error are announced with a live region.
+- Danger is never shown by colour alone: the button says "Yes, reset Noor" and the dialog says "This cannot be undone."
+- Tap targets 48px or more (buttons 56px).
+- Keyboard and switch access: Tab/next moves Cancel, then the danger button. Escape or the back gesture cancels.
+
 ## 10. What happens on each tap
 
 | Tap | What happens |
@@ -210,7 +323,12 @@ Font sizes must respect the phone's "larger text" setting up to 130%. At the lar
 | **Play tile / row** | Plays "Play", then opens the Play screen **[PLACEHOLDER]**. |
 | **Listen tile / row** | Plays "Listen", then opens the Listen screen **[PLACEHOLDER]**. |
 | **Speaker button** | Reads the page out loud: "Salaam! Tap a picture." Then the four names. Tap again to stop. It never loops. |
-| **Padlock** | 3-5 and 6-8: press and **hold for 3 seconds** (ring fills). A quick tap says "Ask a grown-up". 9-12: the same hold. **[PLACEHOLDER]** gate method for Security Analyst to confirm. Opens the Grown-ups area. |
+| **Padlock (Grown-ups)** | A normal tap opens the grown-up gate (section 9.6): a random sum written in words, typed as a number. There is no hold. Right answer: the Grown-ups area opens. Three wrong answers: back to home with a calm message. |
+| **Gate: Check** | Checks the typed number. Right: open the Grown-ups area. Wrong: new question, calm line. Third wrong: home. |
+| **Gate: Back** | Returns to the home screen. |
+| **Grown-ups area: Reset Noor on this device** | Opens the confirm dialog (section 9.8). |
+| **Reset dialog: Cancel** | Closes the dialog. Nothing is cleared. |
+| **Reset dialog: Yes, reset Noor** | Clears the saved data on this device. Success: first-run screen with a teal-blue banner. Error: dialog stays, with a rose banner. |
 | **Star banner** (6-8) | Says "You have 12 stars." Does nothing else. |
 | **Progress card** (9-12) | Opens a star list **[PLACEHOLDER]**, or does nothing if PM does not confirm one. |
 | **Optional challenge "Try it"** (9-12) | Opens the challenge **[PLACEHOLDER]**. A close button is always visible. |
@@ -238,11 +356,11 @@ Tap feedback: pressed colour and a small shrink, plus a soft tap sound (can be t
 
 **Screen reader (VoiceOver / TalkBack)**
 - Reading order: greeting, speaker button, Avatar, Learn, Play, Listen, then the rest, padlock last.
-- Labels (examples): "My avatar. Button. Opens the avatar builder." "Learn. Button." "Play. Button." "Listen. Button." "Read this page out loud. Button." "Grown-ups. Button. Press and hold for three seconds." "12 stars earned." "Learn, 3 of 8 done. Button."
+- Labels (examples): "My avatar. Button. Opens the avatar builder." "Learn. Button." "Play. Button." "Listen. Button." "Read this page out loud. Button." "Grown-ups. Button. Opens a grown-up question." "12 stars earned." "Learn, 3 of 8 done. Button."
 - The progress bar is read as a number: "3 of 8", not as a picture.
 - Decorative glows and sparkles are hidden from screen readers.
 - Success and error banners are announced with a "polite" live region.
-- Hold-to-open padlock has an alternative: a screen-reader user can use the "activate" action (double tap), then a simple grown-up question. **[PLACEHOLDER]** wording.
+- The grown-up gate is the same for everyone, including screen-reader users. It is opened by a normal tap. See section 9.6 for its labels.
 
 **Other**
 - **Focus** (keyboard, switch access): a 3px gold outline with a 2px gap. On gold tiles use a 3px **indigo** outline with a 2px gap, because gold on gold cannot be seen.
@@ -300,7 +418,15 @@ Made at 390 x 844 phone size, saved at 2x pixels (780 x 1688) so they look sharp
 - [ ] All tap targets 48px or more (72px or more for 3-5).
 - [ ] Every button has a screen-reader label and, for 3-5, audio.
 - [ ] Every state in section 9 exists.
-- [ ] Padlock needs a hold and is not at the top for 3-5 and 6-8.
+- [ ] Padlock is not at the top for 3-5 and 6-8.
+- [ ] There is **no 3-second hold**. Tapping the padlock opens the worded-sum gate (section 9.6, PR #16 §3b).
+- [ ] The gate shows a new random question each time, written in words, and the answer is typed as a number.
+- [ ] The answer is never shown, spoken or hinted, including by screen readers.
+- [ ] After 3 wrong answers, the gate goes back to home with a calm message. No timer or countdown.
+- [ ] The gate is asked again every time the Grown-ups area is opened, and after the app has been in the background.
+- [ ] "Reset Noor on this device" is only reachable after the gate.
+- [ ] The reset confirm dialog lists what is cleared, has a Cancel button with default focus, and a danger-style "Yes, reset Noor" button.
+- [ ] Reset has success and error states, and the error state clears nothing.
 - [ ] No streaks, timers, shop, outside links, ads or data collection.
 - [ ] Works at 130% text size and with reduce-motion on.
 - [ ] Age band is stored on the device only.
@@ -310,7 +436,7 @@ Made at 390 x 844 phone size, saved at 2x pixels (780 x 1688) so they look sharp
 
 1. What are the real destinations behind Learn, Play and Listen?
 2. Is there a star or badge system? What earns a star?
-3. What is in the Grown-ups area, and which gate method does Security Analyst want?
+3. What else is in the Grown-ups area? (The gate method is settled: PR #16 §3b.)
 4. Who records the audio, and are Arabic words checked by a fluent speaker?
 5. Is a break reminder wanted?
 6. Is an Arabic (RTL) version planned for launch?
