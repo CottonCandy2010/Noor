@@ -31,7 +31,7 @@ export default function LearnScreen() {
 const styles = StyleSheet.create({
   screen: {
     flex: 1,
-    backgroundColor: colours.cream,
+    backgroundColor: colours.background,
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: 24,
@@ -43,7 +43,7 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
   body: {
-    color: colours.indigoSoft,
+    color: colours.textDark,
     fontSize: 18,
     lineHeight: 28,
     marginTop: 16,

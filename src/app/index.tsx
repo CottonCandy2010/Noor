@@ -56,13 +56,13 @@ const styles = StyleSheet.create({
     letterSpacing: 1,
   },
   line: {
-    color: colours.cream,
+    color: colours.white,
     fontSize: 22,
     marginTop: 12,
     textAlign: 'center',
   },
   note: {
-    color: colours.cream,
+    color: colours.white,
     fontSize: 16,
     marginTop: 8,
     textAlign: 'center',

@@ -70,7 +70,7 @@ export function ParentGate({ children }: ParentGateProps) {
 const styles = StyleSheet.create({
   screen: {
     flex: 1,
-    backgroundColor: colours.cream,
+    backgroundColor: colours.background,
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: 24,
@@ -82,7 +82,7 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
   body: {
-    color: colours.indigoSoft,
+    color: colours.textDark,
     fontSize: 18,
     lineHeight: 28,
     marginTop: 16,
@@ -93,7 +93,7 @@ const styles = StyleSheet.create({
     minWidth: 120,
     minHeight: 56,
     borderWidth: 2,
-    borderColor: colours.indigo,
+    borderColor: colours.goldDeep,
     borderRadius: 16,
     paddingHorizontal: 16,
     color: colours.indigo,
@@ -102,7 +102,7 @@ const styles = StyleSheet.create({
     backgroundColor: colours.white,
   },
   hint: {
-    color: colours.goldDeep,
+    color: colours.warningText,
     fontSize: 16,
     marginTop: 12,
     textAlign: 'center',

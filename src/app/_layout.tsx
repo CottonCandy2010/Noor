@@ -19,7 +19,7 @@ export default function RootLayout() {
           headerTintColor: colours.gold,
           headerTitleStyle: { color: colours.gold },
           headerShadowVisible: false,
-          contentStyle: { backgroundColor: colours.cream },
+          contentStyle: { backgroundColor: colours.background },
         }}
       >
         <Stack.Screen name="index" options={{ title: 'Home' }} />
