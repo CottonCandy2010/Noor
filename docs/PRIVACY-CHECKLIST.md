@@ -66,6 +66,35 @@ Noor is for ages 3 to 12, so all of these apply.
 | ☐ | We remember that a parent gate is **not** the same as a parent's legal consent to collect data. | Apple 5.1.4 |
 | ☐ | No links to websites that break store policies. | Google Play Families policy, common violations |
 
+## 3b. Recommended grown-up gate for Noor
+
+**Why.** Apple's Kids Category rule (App Review Guideline 1.3) says links out of the app, purchases and other distractions must sit behind a parental gate. The Children's Code wants high privacy by default (standard 7), no nudges (standard 13) and age-appropriate parental controls (standard 11). A parental gate is not the same as verifiable parental consent under COPPA. It only stops a child wandering into the grown-up area.
+
+**What goes behind the gate.** Settings. Any outside link (including support, the website, social media and "rate this app"). Any purchase or subscription. "Delete all data". Anything for parents only.
+
+**What stays outside the gate.** All learning content. Privacy is high by default, so the child area is safe without the gate.
+
+**How the gate works.**
+- A small "Grown-ups" button in a corner of the home screen, away from the main buttons. It is plain, not bright or animated, so children are not tempted to tap it.
+- Tapping it opens a short task a young child cannot easily do but an adult can. Recommended: a sum written in words, typed as a number. For example: "Type the answer to forty-two minus seventeen". Make a new random question each time.
+- Do not show the answer, read the answer aloud, or give hints. Screen-reader labels should read the question, never the answer.
+- After 3 wrong answers, go back to the home screen with a calm message. No timers, no countdowns, no scary wording.
+- Ask again every time someone opens the grown-up area, and after the app has been in the background. Do not "remember" the gate for long.
+- Optional later: let a parent set a 4-digit PIN once they are past the gate. Store only a hash of it in the phone's secure storage (Keychain on iOS, Keystore on Android). Never send it anywhere.
+- The gate works fully offline and sends no data.
+
+**What the child sees.** A friendly line such as "This part is for grown-ups. Ask a grown-up to help." No pressure and no tricks to make them try again.
+
+**Design and test checks.**
+- [ ] Every outside link, purchase and setting opens only after the gate.
+- [ ] A new question appears each time.
+- [ ] The answer is never shown, spoken or hinted.
+- [ ] The gate resets after the app goes into the background.
+- [ ] The gate collects and sends no data.
+- [ ] The "Grown-ups" button is easy for adults to find but not eye-catching for children.
+
+Sources: Apple App Review Guidelines 1.3 and 5.1.4 (https://developer.apple.com/app-store/review/guidelines/); ICO Children's Code standards 7, 11 and 13 (https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/childrens-information/childrens-code-guidance-and-resources/age-appropriate-design-a-code-of-practice-for-online-services/code-standards/).
+
 ## 4. Ads, tracking, analytics and third-party SDKs
 
 | ✓ | Check | Source |
