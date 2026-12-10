@@ -74,24 +74,40 @@ Noor is for ages 3 to 12, so all of these apply.
 
 **What stays outside the gate.** All learning content. Privacy is high by default, so the child area is safe without the gate.
 
-**How the gate works.**
-- A small "Grown-ups" button in a corner of the home screen, away from the main buttons. It is plain, not bright or animated, so children are not tempted to tap it.
-- Tapping it opens a short task a young child cannot easily do but an adult can. Recommended: a sum written in words, typed as a number. For example: "Type the answer to forty-two minus seventeen". Make a new random question each time.
-- Do not show the answer, read the answer aloud, or give hints. Screen-reader labels should read the question, never the answer.
-- After 3 wrong answers, go back to the home screen with a calm message. No timers, no countdowns, no scary wording.
-- Ask again every time someone opens the grown-up area, and after the app has been in the background. Do not "remember" the gate for long.
-- Optional later: let a parent set a 4-digit PIN once they are past the gate. Store only a hash of it in the phone's secure storage (Keychain on iOS, Keystore on Android). Never send it anywhere.
-- The gate works fully offline and sends no data.
+**How the gate works.** One design for every age band, and for the home screen.
+- Step 1, hold: the child-area "Grown-ups" button must be held for 3 seconds, with a ring that fills while held. A tap does nothing.
+- The Grown-ups button sits in a top corner (top-trailing) for every age band, away from the main buttons. Not bottom centre, where young children tap most.
+- Step 2, question: then show a random multiplication, written in words. Use a two-digit number from 13 to 49 times a one-digit number from 6 to 9. For example: "Type the answer to thirty-eight times seven". No addition or subtraction questions. Make a new question each time. Never show, speak or hint the answer. Screen readers read the question only.
+- Use an on-screen number pad inside the app, not the phone keyboard. No suggestions or autofill. Never log key presses.
+- Wrong answers: after 3 wrong answers, close the gate and wait 60 seconds before it can be tried again. Show a calm line ("Please ask a grown-up to try again in a minute"), with no ticking countdown. Save the wait time on the device so closing and reopening the app does not skip it.
+- Session: the gate opens the grown-up area only. Ask again after leaving the grown-up area or when the app goes into the background.
+- Every grown-up screen checks the gate itself when it opens, so a deep link (for example `noor://grown-ups`) cannot skip it.
+- No PIN in the first version. A 4-digit PIN can be guessed too quickly, so it is left out. If one is ever added, it needs at least 6 digits, a slow salted hash (for example PBKDF2 or Argon2) in secure storage, the same wait after wrong tries, and a new security review.
+- The gate works offline and sends no data.
+- The first-run age choice sits outside the gate. Changing the age band later is behind the gate.
+
+A parental gate only stops young children wandering in. It is not parental consent, and a determined older child may still get past it.
 
 **What the child sees.** A friendly line such as "This part is for grown-ups. Ask a grown-up to help." No pressure and no tricks to make them try again.
 
+**What 'Delete all data' clears.** It clears everything Noor keeps on the device: the age band, avatar choices, stars and progress, settings, downloaded or cached content, and local logs. Then Noor returns to first run. It keeps only the gate's 60-second wait time, so a reset cannot skip the wait. It works offline. It needs a second confirm screen ("This deletes everything on this device. It cannot be undone.") with a clear Cancel. No server copy exists today. If one is ever added, it must be deleted too.
+
 **Design and test checks.**
-- [ ] Every outside link, purchase and setting opens only after the gate.
+- [ ] The "Grown-ups" button must be held for 3 seconds. A tap does nothing.
+- [ ] The Grown-ups button sits in a top corner (top-trailing), away from the main buttons. It is not at the bottom centre.
+- [ ] The question uses a two-digit number from 13 to 49 times a one-digit number from 6 to 9. There is no addition or subtraction.
 - [ ] A new question appears each time.
 - [ ] The answer is never shown, spoken or hinted.
-- [ ] The gate resets after the app goes into the background.
+- [ ] The answer is entered on an on-screen number pad inside the app. There are no suggestions, autofill, or logged key presses.
+- [ ] After 3 wrong answers, the 60-second wait still applies if the app is closed and opened again.
+- [ ] A deep link to each grown-up screen shows the gate.
+- [ ] The first-run age choice sits outside the gate. Changing the age band later is behind the gate.
+- [ ] Every outside link, purchase and setting opens only after the gate.
 - [ ] The gate collects and sends no data.
-- [ ] The "Grown-ups" button is easy for adults to find but not eye-catching for children.
+- [ ] "Delete all data" clears the age band, avatar choices, stars and progress, settings, downloaded or cached content, and local logs, then returns to first run.
+- [ ] "Delete all data" keeps the 60-second wait, so a reset cannot skip it.
+- [ ] "Delete all data" shows a second confirm screen ("This deletes everything on this device. It cannot be undone.") with a clear Cancel.
+- [ ] "Delete all data" works offline. If a server copy is ever added, that copy is deleted too.
 
 Sources: Apple App Review Guidelines 1.3 and 5.1.4 (https://developer.apple.com/app-store/review/guidelines/); ICO Children's Code standards 7, 11 and 13 (https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/childrens-information/childrens-code-guidance-and-resources/age-appropriate-design-a-code-of-practice-for-online-services/code-standards/).
 
@@ -156,7 +172,7 @@ COPPA covers children under 13. Noor is for ages 3 to 12, so it applies if Noor 
 | ☐ | **Verifiable parental consent** is got before collecting, using or sharing any personal information from a child. | § 312.3(b); § 312.5(a) |
 | ☐ | If Noor collects no personal information from children, we record that, so we can show why consent is not needed. | § 312.5(a) (our reading) |
 | ☐ | **Direct notice to parents:** if we collect personal information, we tell the parent directly what we collect, use and share. | § 312.4(b), (c) |
-| ☐ | **Online notice:** a clear, labelled link to a children's privacy notice on the home screen, and wherever data is collected. | § 312.4(d) |
+| ☐ | **Online notice:** put the privacy notice link in the grown-up area, behind the gate, and on the App Store and Google Play listing pages. No link in the child area. If Noor collects no personal information from children, check whether COPPA's notice rules apply at all; the privacy notice is still needed for the stores. | § 312.4(d) |
 | ☐ | **Retention:** a written data retention policy, and no keeping child data forever. It is included in the online notice. | § 312.10; § 312.4(d)(2) |
 | ☐ | **Parent rights:** a parent can review their child's data and ask for it to be deleted. | § 312.6 |
 | ☐ | **No forcing:** we do not make a child give more data than needed to join in an activity. | § 312.3(d) |
