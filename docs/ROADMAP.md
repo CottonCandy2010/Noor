@@ -24,8 +24,10 @@ The goal is to launch on the App Store and make Noor a top choice for families, 
 | 4 | Avatar builder | Not started |
 | 5 | Learning content | Not started |
 | 6 | Testing and security review | Not started |
-| 7 | Technovation: registration closes 11 Mar 2027; submission due 5 May 2027 (1am UK, 6 May); team target 16 Apr 2027 because Highers start 26 Apr. Dates to verify on technovation.org. | Not started |
+| 7 | Technovation: registration closes 11 Mar 2027 at 23:59 UTC; submission due 5 May 2027 at 5pm PDT (1am UK, 6 May); team target 16 Apr 2027 because Highers start 26 Apr. Dates confirmed on [technovationchallenge.org](https://www.technovationchallenge.org/submission-guidelines/), 10 Dec 2026. | Not started |
 | 8 | App Store release (privacy notice and DPIA first) | Not started |
+
+Technovation recommends starting the programme by 10 Feb 2027.
 
 ## How work moves
 1. **UI/UX Designer** designs the feature.
