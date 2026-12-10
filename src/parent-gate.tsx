@@ -1,41 +1,152 @@
-import { useState, type ReactNode } from 'react';
-import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { AppState, Pressable, StyleSheet, Text, View } from 'react-native';
 
+import { makeQuestion, type ParentQuestion } from './parent-question';
+import { readStored, writeStored } from './storage';
 import { colours } from './theme';
 
-/**
- * The first gate is a short sum. Twelve times seven is 84.
- * A later version can use a harder check. The answer sits in this file,
- * so this gate only shows the pattern.
- */
-const ANSWER = '84';
+/** Saved on the device so closing the app does not skip the wait. */
+export const PARENT_GATE_LOCK_KEY = 'parentGate.lockedUntil';
+
+const LOCK_MS = 60_000;
+const WRONG_LIMIT = 3;
+const PAD = [
+  '1',
+  '2',
+  '3',
+  '4',
+  '5',
+  '6',
+  '7',
+  '8',
+  '9',
+  'delete',
+  '0',
+] as const;
 
 type ParentGateProps = {
   children: ReactNode;
 };
 
+type Phase = 'loading' | 'asking' | 'locked' | 'open';
+
 /**
  * Wrap every grown-up screen in this gate.
+ * The screen must do this itself when it renders, so a link such as
+ * noor://grown-ups cannot skip it.
  *
- * The screen must do this itself when it renders. A link such as
- * noor://grown-ups opens that screen directly. It never presses a
- * button on the home screen, so a button check is not enough.
+ * The question is in words. The answer is typed on the pad in this app.
+ * Nothing here is sent anywhere, and key presses are not logged.
  */
 export function ParentGate({ children }: ParentGateProps) {
-  const [answer, setAnswer] = useState('');
-  const [open, setOpen] = useState(false);
-  const [tried, setTried] = useState(false);
+  const [phase, setPhase] = useState<Phase>('loading');
+  const [question, setQuestion] = useState<ParentQuestion | null>(null);
+  const [typed, setTyped] = useState('');
+  const [wrongCount, setWrongCount] = useState(0);
+  const [showWrong, setShowWrong] = useState(false);
+  const [lockedUntil, setLockedUntil] = useState<number | null>(null);
+  const phaseRef = useRef<Phase>('loading');
 
-  if (open) {
-    return children;
+  function setGatePhase(next: Phase) {
+    phaseRef.current = next;
+    setPhase(next);
   }
 
-  function onContinue() {
-    if (answer.trim() === ANSWER) {
-      setOpen(true);
+  useEffect(() => {
+    let alive = true;
+    readStored(PARENT_GATE_LOCK_KEY)
+      .then((raw) => {
+        if (!alive) {
+          return;
+        }
+        const until = raw == null ? 0 : Number(raw);
+        if (until > Date.now()) {
+          setLockedUntil(until);
+          setGatePhase('locked');
+          return;
+        }
+        setQuestion(makeQuestion());
+        setGatePhase('asking');
+      })
+      .catch(() => {
+        if (!alive) {
+          return;
+        }
+        setQuestion(makeQuestion());
+        setGatePhase('asking');
+      });
+    return () => {
+      alive = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (phase !== 'locked' || lockedUntil == null) {
       return;
     }
-    setTried(true);
+    const wait = Math.max(0, lockedUntil - Date.now());
+    const timer = setTimeout(() => {
+      setQuestion(makeQuestion());
+      setWrongCount(0);
+      setShowWrong(false);
+      setGatePhase('asking');
+    }, wait);
+    return () => clearTimeout(timer);
+  }, [phase, lockedUntil]);
+
+  useEffect(() => {
+    const subscription = AppState.addEventListener('change', (next) => {
+      if (next !== 'background' && next !== 'inactive') {
+        return;
+      }
+      setTyped('');
+      setShowWrong(false);
+      setWrongCount(0);
+      if (phaseRef.current === 'locked' || phaseRef.current === 'loading') {
+        return;
+      }
+      setQuestion(makeQuestion());
+      setGatePhase('asking');
+    });
+    return () => subscription.remove();
+  }, []);
+
+  function pressKey(key: string) {
+    if (phase !== 'asking') {
+      return;
+    }
+    if (key === 'delete') {
+      setTyped((current) => current.slice(0, -1));
+      return;
+    }
+    setTyped((current) => (current.length >= 4 ? current : current + key));
+  }
+
+  async function onContinue() {
+    if (phase !== 'asking' || question == null) {
+      return;
+    }
+    if (typed === String(question.answer)) {
+      setGatePhase('open');
+      return;
+    }
+    const nextWrong = wrongCount + 1;
+    setTyped('');
+    if (nextWrong >= WRONG_LIMIT) {
+      const until = Date.now() + LOCK_MS;
+      await writeStored(PARENT_GATE_LOCK_KEY, String(until));
+      setLockedUntil(until);
+      setWrongCount(0);
+      setShowWrong(false);
+      setGatePhase('locked');
+      return;
+    }
+    setWrongCount(nextWrong);
+    setShowWrong(true);
+  }
+
+  if (phase === 'open') {
+    return children;
   }
 
   return (
@@ -43,26 +154,52 @@ export function ParentGate({ children }: ParentGateProps) {
       <Text accessibilityRole="header" style={styles.title}>
         Ask a grown-up
       </Text>
-      <Text style={styles.body}>
-        This part is for parents and carers. What is 12 times 7?
+      <Text style={styles.help}>
+        This part is for grown-ups. Ask a grown-up to help.
       </Text>
-      <TextInput
-        accessibilityLabel="Answer"
-        keyboardType="number-pad"
-        onChangeText={setAnswer}
-        style={styles.input}
-        value={answer}
-      />
-      {tried ? (
-        <Text style={styles.hint}>That is not the answer. Ask a grown-up.</Text>
+      {phase === 'locked' ? (
+        <Text style={styles.body}>
+          Please ask a grown-up to try again in a minute
+        </Text>
       ) : null}
-      <Pressable
-        accessibilityRole="button"
-        onPress={onContinue}
-        style={({ pressed }) => [styles.button, pressed && styles.pressed]}
-      >
-        <Text style={styles.buttonText}>Continue</Text>
-      </Pressable>
+      {phase === 'asking' && question != null ? (
+        <>
+          <Text accessibilityRole="text" style={styles.body}>
+            {question.words}
+          </Text>
+          <View accessibilityLabel="Your answer" style={styles.answer}>
+            <Text style={styles.answerText}>{typed}</Text>
+          </View>
+          {showWrong ? (
+            <Text style={styles.hint}>That is not the answer.</Text>
+          ) : null}
+          <View style={styles.pad}>
+            {PAD.map((key) => (
+              <Pressable
+                accessibilityLabel={key === 'delete' ? 'Delete' : key}
+                accessibilityRole="button"
+                key={key}
+                onPress={() => pressKey(key)}
+                style={({ pressed }) => [styles.key, pressed && styles.pressed]}
+              >
+                <Text style={styles.keyText}>
+                  {key === 'delete' ? '⌫' : key}
+                </Text>
+              </Pressable>
+            ))}
+          </View>
+          <Pressable
+            accessibilityRole="button"
+            onPress={() => onContinue()}
+            style={({ pressed }) => [
+              styles.continue,
+              pressed && styles.pressed,
+            ]}
+          >
+            <Text style={styles.continueText}>Continue</Text>
+          </Pressable>
+        </>
+      ) : null}
     </View>
   );
 }
@@ -74,42 +211,75 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: 24,
+    paddingVertical: 24,
   },
   title: {
     color: colours.indigo,
-    fontSize: 36,
+    fontSize: 32,
     fontWeight: '700',
+    textAlign: 'center',
+  },
+  help: {
+    color: colours.textDark,
+    fontSize: 18,
+    lineHeight: 26,
+    marginTop: 12,
     textAlign: 'center',
   },
   body: {
     color: colours.textDark,
     fontSize: 18,
-    lineHeight: 28,
+    lineHeight: 26,
     marginTop: 16,
     textAlign: 'center',
   },
-  input: {
-    marginTop: 24,
-    minWidth: 120,
+  answer: {
+    marginTop: 16,
+    minWidth: 140,
     minHeight: 56,
     borderWidth: 2,
     borderColor: colours.goldDeep,
     borderRadius: 16,
     paddingHorizontal: 16,
-    color: colours.indigo,
-    fontSize: 22,
-    textAlign: 'center',
+    alignItems: 'center',
+    justifyContent: 'center',
     backgroundColor: colours.white,
+  },
+  answerText: {
+    color: colours.indigo,
+    fontSize: 28,
+    fontWeight: '700',
   },
   hint: {
     color: colours.warningText,
-    fontSize: 16,
+    fontSize: 18,
     marginTop: 12,
     textAlign: 'center',
   },
-  button: {
-    marginTop: 24,
+  pad: {
+    marginTop: 16,
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'center',
+    maxWidth: 240,
+    gap: 8,
+  },
+  key: {
+    width: 64,
+    height: 56,
+    borderRadius: 16,
     backgroundColor: colours.indigo,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  keyText: {
+    color: colours.gold,
+    fontSize: 22,
+    fontWeight: '700',
+  },
+  continue: {
+    marginTop: 16,
+    backgroundColor: colours.gold,
     borderRadius: 28,
     paddingVertical: 16,
     paddingHorizontal: 28,
@@ -119,8 +289,8 @@ const styles = StyleSheet.create({
   pressed: {
     opacity: 0.85,
   },
-  buttonText: {
-    color: colours.gold,
+  continueText: {
+    color: colours.indigo,
     fontSize: 18,
     fontWeight: '700',
     textAlign: 'center',

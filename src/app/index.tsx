@@ -2,6 +2,7 @@ import { router } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { GrownUpButton } from '../grown-up-button';
 import { colours } from '../theme';
 
 export default function HomeScreen() {
@@ -9,6 +10,7 @@ export default function HomeScreen() {
 
   return (
     <View style={[styles.screen, { paddingBottom: insets.bottom + 24 }]}>
+      <GrownUpButton top={insets.top + 8} />
       <View style={styles.mark} />
       <Text accessibilityRole="header" style={styles.title}>
         Noor
@@ -22,13 +24,6 @@ export default function HomeScreen() {
         style={({ pressed }) => [styles.button, pressed && styles.pressed]}
       >
         <Text style={styles.buttonText}>See the next screen</Text>
-      </Pressable>
-      <Pressable
-        accessibilityRole="button"
-        onPress={() => router.navigate('/grown-ups')}
-        style={({ pressed }) => [styles.grownUps, pressed && styles.pressed]}
-      >
-        <Text style={styles.grownUpsText}>Grown-ups</Text>
       </Pressable>
     </View>
   );
@@ -83,16 +78,6 @@ const styles = StyleSheet.create({
     color: colours.indigo,
     fontSize: 18,
     fontWeight: '700',
-    textAlign: 'center',
-  },
-  grownUps: {
-    marginTop: 28,
-    minHeight: 44,
-    justifyContent: 'center',
-  },
-  grownUpsText: {
-    color: colours.gold,
-    fontSize: 16,
     textAlign: 'center',
   },
 });
