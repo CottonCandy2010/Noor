@@ -4,7 +4,7 @@
 **Issue:** #8 Paper-doll avatar builder design
 **Owner:** UI/UX Designer
 **Stack (proposed, not yet approved):** Expo (React Native, TypeScript)
-**Revision:** follow-up for Security's changes on PR #20: "Start again" (6.6), parent-only "Delete all data" (6.7), and on-device storage (7 and 9).
+**Revision:** follow-ups for Security and the Critic on PR #20: "Start again" (6.6), parent-only "Delete all data" and the final gate (6.7), on-device storage (7 and 9), tab labels for ages 6-8 (4.3), layer order for Edhita (2.1b), Islamic items for a trusted adult (2.6).
 **Brand:** Noor Design System (Notion, Bot Studio). Blue/indigo and gold. **Never green in the app's own screens.**
 
 Mockups (390 x 844 points, drawn with placeholder shapes, not final art):
@@ -66,6 +66,35 @@ One base body plus six choosable layers. Drawn **bottom to top** in this order. 
 - Kufi art must be drawn so all three hair styles sit under it without bits poking out (see art check in 2.4).
 
 **Nothing is tied to a boy or a girl.** There is no gender question. Every option is open to every child.
+
+### 2.1b Layer order: **Needs Edhita's approval**
+
+Issue #8 says: "Layers, in order: body, skin tone, hair, headwear, top, bottom, accessories." This spec uses a different order. Issue #8 does not say if "in order" means the drawing order (what is on top of what) or just the list of layers. Please decide.
+
+| Position | Issue #8 order | This spec (drawing order, bottom to top) |
+| --- | --- | --- |
+| 1 | body | skin |
+| 2 | skin tone | body |
+| 3 | hair | bottom |
+| 4 | headwear | top |
+| 5 | top | hair |
+| 6 | bottom | headwear |
+| 7 | accessories | accessory |
+
+**Why this spec proposes its order** (drawing order, bottom to top):
+1. **Skin at the bottom, body above it.** The skin art is only the face, neck, hands and feet. The white base clothes go on top, so the avatar is never undressed and joins are hidden.
+2. **Bottom before top.** A long kurta or hoodie hangs over the trousers.
+3. **Hair, then headwear.** Long hair falls over the shoulders. A kufi or hijab sits on or over the hair, and a hijab hides the hair.
+4. **Accessory last.** A sheer dupatta goes over the top. Glasses go over hair and hijab.
+
+The issue order would put hair and headwear **under** the top and bottom. Then long hair could not fall over the shoulders, and a hijab or kufi could be covered by the top. So the spec order is about what covers what.
+
+**The tabs on screen are a separate thing.** The tab order can follow issue #8 (body, skin, hair, headwear, top, bottom, accessories) or the spec order. It does not change the drawing. Proposed tab order, left to right: Skin, Hair, Head, Top, Legs, Extras. **Needs Edhita's approval** too.
+
+**Options for Edhita:**
+- **A (recommended):** keep the spec drawing order. It draws clothes and headwear correctly.
+- **B:** use the issue #8 order as the drawing order. Simpler to match the issue, but hair and headwear can be hidden by clothes.
+
 
 ### 2.2 Options per layer (target, 3-6 each, "None" and "Plain" not counted)
 
@@ -158,6 +187,32 @@ audio/avatar/
 - `.en` is the language code. Other languages (for example `.ar`) can be added later without moving files.
 - Thumbnails are cropped from the layer with a fixed box per layer, then shown over the plain body. Proposed boxes in pixels (x, y, w, h): skin and hair and headwear `256, 64, 512, 512`; top `256, 540, 512, 512`; bottom `232, 900, 560, 560`; accessory `212, 230, 600, 600`. Designer fixes them once the real art is in.
 
+### 2.6 Islamic items: **For Edhita to check with a trusted adult**
+
+This is a list of the items in the avatar that have an Islamic meaning or link. It only **flags questions**. It does not make any religious ruling. Edhita should check each one with a trusted adult (for example a parent, teacher or imam) before the art is final.
+
+| Item | Layer | Short description | Possible sensitivity: questions to ask |
+| --- | --- | --- | --- |
+| **Hijab** (lilac, indigo, cream) | headwear | A headscarf that covers the hair, neck and shoulders. Three colours planned | How much should it cover (neck, chest)? Should it be shown as everyday wear for children? Is any style or colour better avoided? |
+| **Kufi, cream with gold eight-point star band** | headwear | A small cap with a gold band and a star | Is the eight-point star pattern fine on a cap? Is it OK for children to mix it with a hoodie or other casual clothes? |
+| **Kufi, white knitted with blue band** | headwear | A white knitted cap with a blue band | Same questions as the cream kufi. Should there be more styles? |
+| **Kurta / shalwar kameez** (light green kurta with cream embroidery, indigo and gold kurtas) | top | A long tunic worn with trousers. With shalwar trousers it makes a shalwar kameez | Is the name and look right for the families we want to reach? Should it be shown for all children, boys and girls? (The spec says every option is open to every child.) |
+| **Shalwar trousers** (light green, indigo, cream) | bottom | Loose trousers that narrow at the ankle | Same as above. |
+| **Dupatta** (light green sheer with cream trim, indigo) | accessory | A long sheer scarf, often worn over the shoulders or head | Should the dupatta be only over the shoulders, or can it also cover the head? Is it OK to wear it with a hoodie? With one accessory slot, glasses and a dupatta cannot be worn together (open question 5). |
+| **Prayer beads** (tasbih) | accessory | A string of beads used to count prayers or remembrance of Allah | **Is it appropriate to show prayer beads as a fashion accessory on an avatar?** Some people may see this as disrespectful. Should it be removed, moved to a learning activity, or shown only in a prayer context? |
+| **Star brooch** | accessory | A small gold star pin on the clothes | Is a star fine as decoration? Could it be confused with a religious or national symbol? (The Noor logo also has a star.) |
+| **Round glasses** | accessory | Everyday glasses | No Islamic link known. Listed only so the list is complete. |
+| **Hoodie** (indigo, cream) | top | A casual top with a hood | No Islamic link known. Question: is it fine next to the traditional clothes? Should the hood be drawn up or down? (Spec: hood flat down.) |
+| **Eight-point star** (on the cream kufi band) | headwear detail | A geometric star pattern | Is it fine to use this pattern, or could it look like a symbol of something else? |
+
+**Not in the plan yet, but might be asked about:** a thobe, an abaya, a prayer mat, a prayer cap for girls, Arabic calligraphy on clothes. None are planned. Add them only if Edhita and a trusted adult agree.
+
+**For the adult check, please answer:**
+1. Which items are fine as they are?
+2. Which items should change (name, look, how they are worn)?
+3. Which items should be removed (for example, prayer beads)?
+4. Are there items we should add?
+
 ## 3. Big decision: layout of the builder
 
 All three work on a phone. Sketch: `mockups/avatar-options.svg`.
@@ -215,7 +270,13 @@ See `avatar-3-5.svg`.
 See `avatar-6-8.svg`.
 - Header: Back (56), title "My avatar" (32), Hear-instructions (56).
 - Stage: 300 high. Undo (56) and Surprise-me (56) in the corners. A chip appears when hair is hidden: "Hair is under the hijab".
-- **Tab row:** 6 tabs, 56 x 56, gap 8, **icon only**. The selected tab is filled indigo with a gold icon and has a dot under it (so it is not colour alone).
+- **Tab row:** 6 tabs. Each tab has an **icon with a short text label under it**: Skin, Hair, Head, Top, Legs, Extras. The icons and the audio names stay.
+  - Icon box: 56 x 52. Label: 18 (Nunito, bold), line 22. Gap between icon and label: 4. The whole tab, icon plus label, is one tap target, about 56 x 78.
+  - Gap between tabs: 8. Six tabs fit across 390: 6 x 56 + 5 x 8 = 376.
+  - Selected tab: filled indigo icon box with a gold icon, **and the label is underlined** (3 thick). The dot under the icon is removed, because the label sits there. The underline means it is not colour alone.
+  - Why "Legs" and not "Bottom": "Bottom" is about 63 wide at 18 bold, wider than the 56 tab. "Legs" is about 40 wide. "Extras" is about 54 wide. All six labels fit on one line.
+  - **Text scaling (up to 130%):** at 130% the labels are about 23. "Extras" grows to about 70 wide, too wide for one tab. Rule: labels may grow up to 130%, stay on one line, and must not be cut off. If a label would not fit, the **tab row scrolls sideways** (keep 8 gap). Do not shrink the text below 18. Do not wrap a label onto two lines. Coder to test at 130% on a 360-wide phone.
+  - The label under a tab is the same word as the heading row below, so the child sees the part name twice.
 - **Heading row:** part name (26, e.g. "Head") and the chosen item (20, e.g. "Lilac hijab").
 - **Grid:** 4 columns, tiles 82 x 82, gap 10. No text under tiles (it will not fit at 20 px). The name plays as sound and shows in the heading row.
 - **Save:** indigo button, 64 high, star icon and the word "Save" (24).
@@ -247,7 +308,7 @@ See `avatar-9-12.svg`.
 | `AvatarStage` | 262 / 300 / 276 high | Soft cream glow. Draws the 7 layers in order. Ground shadow drawn by the app |
 | `StageButton` (Undo, Redo, Surprise) | 72 / 56 / 48 round | Secondary style: mid-tint fill, 2 px indigo outline, indigo icon |
 | `HairHiddenChip` | not shown / 20 text / in list | Tint fill, indigo text, eye-off icon |
-| `PartTabs` | stepper / 56 / 52 | `tablist`. Icon only. Selected = filled indigo + dot |
+| `PartTabs` | stepper / 56 icon + label / 52 | `tablist`. Ages 6-8: icon with a short label under it (4.3). Ages 9-12: icon only, with the dot. Selected = filled indigo + underline (6-8) or dot (9-12) |
 | `PartStepper` (3-5 only) | 80 buttons | Previous, part icon, Next, progress dots |
 | `OptionGrid` | 3 cols / 4 cols / 3 cols | `radiogroup`. Scrolls if too tall |
 | `OptionTile` | 100 / 82 / 92 square | Tint fill, rounded 20-28. Selected: 4 px indigo border + tick badge + glow fill |
@@ -374,62 +435,117 @@ Other rules:
 
 Requested by Security on PR #20. **This is not on the child's avatar builder screen.** It lives in the Grown-ups area, which is reached from the home screen. We do not design the whole Grown-ups area here. We only specify this one option and the gate in front of it.
 
-**Source of the gate.** [PR #16](https://github.com/CottonCandy2010/Noor/pull/16), `docs/PRIVACY-CHECKLIST.md`, **section 3b "Recommended grown-up gate for Noor"**. What 3b says, in short:
-- A sum written in words, typed as a number. Example given there: "Type the answer to forty-two minus seventeen". A new random question each time.
-- Do not show the answer, read it aloud, or give hints. Screen-reader labels read the question, never the answer.
-- After 3 wrong answers, go back to the home screen with a calm message. No timers, no countdowns, no scary wording.
-- Ask again every time someone opens the grown-up area, and after the app has been in the background. Do not "remember" the gate for long.
-- The gate works fully offline and sends no data.
-- "Delete all data" is listed as one of the things that goes behind the gate.
-- A small, plain "Grown-ups" button, not bright or animated.
+**Source of the gate.** The starting point is [PR #16](https://github.com/CottonCandy2010/Noor/pull/16), `docs/PRIVACY-CHECKLIST.md`, **section 3b "Recommended grown-up gate for Noor"**. Section 3b recommends a sum written in words, a new random question each time, the answer never shown, spoken or hinted, and "Delete all data" behind the gate.
 
-PR #16 section 1 also says: "There is one clear 'delete all data' button in the parent area. It also deletes any server copy."
+**The Security Analyst has now set the final gate.** It changes some details of 3b. This spec follows the final gate below.
 
-Note: the home screen spec (PR #19) still marks its padlock gate as a placeholder. This spec follows PR #16 section 3b, as Security asked. The team should agree one gate for the whole app.
+| Point | PR #16 section 3b (written) | Final gate (Security Analyst) |
+| --- | --- | --- |
+| Opening the gate | Tapping a small "Grown-ups" button | **Press and hold for 3 seconds** on the small, plain Grown-ups **padlock** while a ring fills. A tap does nothing |
+| Question | A sum in words, for example a subtraction | A **random two-digit × one-digit multiplication** in words. The first number is **13 to 49**, the second is **6 to 9**. Example: "Type the answer to twenty-seven times four" |
+| Answer entry | Typed as a number | Typed on an **on-screen in-app number pad**. No system keyboard, no autofill. Key presses are never logged |
+| After 3 wrong answers | Go back to the home screen with a calm message | A **60-second wait** with "Please ask a grown-up to try again in a minute". **No countdown**. The wait **survives a restart** |
+| Asking again | Every time the grown-up area opens, and after the app is in the background | After **leaving the area** or **backgrounding the app** |
+| Ages | Not stated | The **same gate for all ages** |
+| PIN | Optional later | **No PIN in v1** |
+
+Unchanged from 3b: a new question each time, the answer never shown, spoken or hinted, the gate works offline and sends no data, and "Delete all data" is behind the gate.
+
+Note: the home screen spec (PR #19) describes a padlock with a 3-second hold, and marks the gate method as a placeholder. The final gate above matches the hold. The team should use this one gate everywhere.
 
 ### 6.7.1 Flow
 
-1. Grown-up taps the plain **Grown-ups** button (home screen).
-2. **Grown-up gate:** a sum in words, answer typed as a number.
+1. Grown-up **presses and holds** the small, plain **Grown-ups padlock** for 3 seconds. A ring fills around it. A quick tap does nothing.
+2. **Grown-up gate:** a multiplication in words. Answer typed on the in-app number pad.
 3. Grown-ups area: **Delete all data** is one clear button, in the danger style.
-4. **Confirm box** (6.7.3).
-5. Success or error (6.7.5).
+4. **First confirm** (6.7.3).
+5. **Second confirm** (6.7.3).
+6. Success or error (6.7.5). Then back to first run.
 
-### 6.7.2 The gate screen
-- Question in words, for example the one in PR #16: "Type the answer to forty-two minus seventeen".
-- A number field for the answer.
+### 6.7.2 The gate
+
+**Grown-ups padlock button**
+- Small and plain, not bright or animated.
+- It sits in the **top-trailing corner** (top right in English) for **every age band**.
+- Press and hold for 3 seconds. A ring fills while held. If the finger lifts early, the ring resets and nothing opens.
+- A tap does nothing (no message, no sound that invites tapping).
+
+**Question screen**
+- Question in words: a number from **13 to 49** times a number from **6 to 9**. Example: "Type the answer to twenty-seven times four".
+- A new random question each time the gate opens.
+- Answer box, and an **on-screen in-app number pad** (0-9, delete). **No system keyboard. No autofill.** Key presses are never logged.
 - Buttons: **Cancel** (secondary) and **Continue** (indigo).
-- Wrong answer: PR #16 says that after 3 wrong answers the app goes back to the home screen with a calm message. It does not say what happens after one or two wrong answers. Proposed: a calm line "Not quite. Try another one." and a new random question. **[PLACEHOLDER]** for Security to confirm.
-- The screen reader reads the question. It never reads or hints the answer.
-- No timer.
+- The screen reader reads the question. It never reads, shows or hints the answer.
+
+**Wrong answers**
+- Wrong answer line (calm): "That is not right. Please try again." **[For Security to confirm]**
+- A new random question after a wrong answer. **[For Security to confirm]** whether the question changes.
+- After **3 wrong answers**: a **60-second wait** with the message **"Please ask a grown-up to try again in a minute"**. No countdown, no timer shown.
+- The wait **survives a restart** of the app. Store only the end time of the wait on the device.
+
+**Asking again**
+- Ask the gate again after leaving the grown-up area, and after the app goes to the background.
+
+**Other rules**
+- Same gate for all ages. No PIN in v1.
+- Works offline. Sends no data.
 - Child-facing wording if a child lands here: "This part is for grown-ups. Ask a grown-up to help." (PR #16 section 3b.)
 
-### 6.7.3 Confirm box
+### 6.7.3 Two confirm screens
+
+Security asks for a **second confirm screen**. So there are two confirms after the grown-up taps **Delete all data**.
+
+**First confirm**
 
 | Part | Wording |
 | --- | --- |
 | Title | **Delete all data?** |
-| Text | "This deletes everything Noor has saved on this device, including the avatar. You cannot undo this." |
-| Default button | **Cancel**. Secondary style (mid-tint fill, indigo outline and text). It is on the **left**, it has focus when the box opens, and it is what Back, Escape and tapping outside do |
-| Danger button | **Delete all data**. Deep rose fill `#8E1E45`, white label (8.67:1). On the **right**, not focused. Needs its own tap |
+| Text | "This will delete the avatar and everything else Noor keeps on this device." (Proposed wording. Short, so the second screen carries the warning.) |
+| Default button | **Cancel**. Secondary style. First in order and focused |
+| Other button | **Continue**. Indigo. Goes to the second confirm. It does **not** delete |
+
+**Second confirm (the one that deletes)**
+
+| Part | Wording |
+| --- | --- |
+| Title | **Delete all data?** |
+| Text | **"This deletes everything on this device. It cannot be undone."** |
+| Default button | **Cancel**. Secondary style (mid-tint fill, indigo outline and text). It is first (top or left), it has focus when the screen opens, and it is what Back, Escape and tapping outside do |
+| Danger button | **Delete all data**. Deep rose fill `#8E1E45`, white label (8.67:1). Not focused. Needs its own tap |
 | Size | Buttons at least 48 high, 56 is better. Gap at least 8 |
 
-Layout: on a phone the two buttons stack if they do not fit side by side. Cancel stays first (top or left).
+Rules for both:
+- Cancel on either screen goes back to the Grown-ups area. Nothing is deleted.
+- On a phone the two buttons stack if they do not fit side by side. Cancel stays first (top).
+- No countdown, no "type DELETE to confirm".
 
 ### 6.7.4 What gets deleted
-- The saved avatar (`AvatarConfig`) on the device.
-- The undo and redo list in memory.
-- Everything else Noor saves on the device, such as the age band chosen in setup and settings. The full list of what Noor stores must be agreed with Security and checked against the privacy checklist (issue #9). This spec does not list it.
-- Any server copy, as PR #16 section 1 says. **The avatar builder has no server copy**, because it never uploads.
-- **Not deleted:** the app itself and the bundled art and sounds.
-- After deleting, the app is like a fresh install. The avatar is the default. The next start shows the first-run setup again.
+
+**Delete all data** clears **everything Noor keeps on the device**:
+- the age band
+- avatar choices (the saved `AvatarConfig`)
+- stars and progress
+- settings
+- downloaded or cached content
+- local logs
+- the undo and redo list in memory
+
+Then it **goes back to first run**.
+
+**Kept:** only the gate's **60-second wait time**, so the wait cannot be skipped by deleting.
+
+**Not deleted:** the app itself.
+
+**Server copy:** there is **no server copy today**. If one is ever added, it must be deleted too.
+
+**Offline:** it works offline.
 
 ### 6.7.5 States
 
 | State | What the grown-up sees |
 | --- | --- |
 | **Deleting** | Danger button shows a small spinner and "Deleting…". Both buttons ignore taps until it finishes |
-| **Success** | Teal-blue tick (`#CFEAF7` / `#0E4F6E`) and "All data on this device has been deleted." Button: **Done**, goes to the first-run screen. No star burst, no celebration |
+| **Success** | Teal-blue tick (`#CFEAF7` / `#0E4F6E`) and "All data on this device has been deleted." The app then **goes back to first run**. No star burst, no celebration |
 | **Error** | Rose banner (`#FBDCE4` / `#8E1E45`): "Could not delete. Please try again." Buttons: **Try again** and **Cancel**. The data is kept as it was, if the delete did not finish. If part was deleted, say so plainly: "Some data could not be deleted. Please try again." The grown-up can retry |
 | **Cancel** | Nothing is deleted. Back to the Grown-ups area |
 
@@ -516,7 +632,7 @@ export function resolveLayers(cfg: AvatarConfig, m: AvatarManifest): string[] {
 - Save with a local store only (for example AsyncStorage). **No network call.** No analytics event may carry avatar choices.
 - `updatedAt` is kept on the device only. It is not sent anywhere.
 - **Start again** replaces the working `AvatarConfig` with `DEFAULT_AVATAR` (skin-3, all else `null`) and pushes the old one on the undo list. It does not write to storage. Only **Save** writes.
-- **Delete all data** removes the stored `AvatarConfig` and clears the undo list. See 6.7.4.
+- **Delete all data** removes the stored `AvatarConfig`, the undo list and everything else in 6.7.4. It keeps only the gate's 60-second wait time.
 - If a saved id is not in the manifest (retired or removed), fall back to the default for that layer. Never crash.
 - Undo list is in memory only (up to 20 `AvatarConfig` copies).
 - Preload the 7 images in the current config first, then thumbnails for the selected tab, then other tabs when idle.
@@ -554,7 +670,9 @@ All targets are at least 48. Ages 3-5: at least 72. Gaps are at least 8. Tab row
 - Start again button: "Start again. Puts your avatar back to the first look."
 - Start again sheet: takes focus. Announces the question. Focus starts on **Keep my avatar**. Buttons: "Keep my avatar", "Yes, start again". After confirming: announce "Started again. Tap undo to bring it back."
 - Grown-up gate: reads the question in words. **Never** reads, shows or hints the answer (PR #16 section 3b).
-- Delete confirm box: announces "Delete all data?" and the text. Focus starts on **Cancel**. Danger button label: "Delete all data. This cannot be undone."
+- Grown-ups padlock: label "Grown-ups. Press and hold for three seconds." A screen-reader user cannot easily press and hold, so the "activate" action opens the gate question directly. **[For Security to confirm]**
+- The in-app number pad keys have labels "1" to "9", "0" and "Delete". The typed answer is not read out as it is typed. **[For Security to confirm]**
+- Delete confirm screens (both): announce "Delete all data?" and the text. Focus starts on **Cancel**. Danger button label: "Delete all data. This cannot be undone."
 - Order of focus: Back, Hear instructions, Start again, stage, Undo, Redo, Surprise me, tabs, grid, Save.
 - The Saved sheet takes focus and announces "Saved. Your avatar is ready."
 
@@ -597,10 +715,13 @@ All targets are at least 48. Ages 3-5: at least 72. Gaps are at least 8. Tab row
 5. One accessory at a time in v1 means glasses and a dupatta cannot be worn together. Is that OK, or should v1 allow two?
 6. Green clothes: keep the three existing green pieces as one option each?
 7. Should the avatar builder be open to children of all ages from the start, or only after setup (age band set by a parent)?
+8. Layer order: keep the spec drawing order (A, recommended) or use the issue #8 order (B)? See 2.1b.
+9. Islamic items: please check section 2.6 with a trusted adult.
 
 ## 12. Checks for finished work (Designer will check the build against this)
 
-- [ ] Layers draw in the order in 2.1. Hair hides under any hijab and comes back.
+- [ ] Layers draw in the order in 2.1, once Edhita approves it (2.1b). Hair hides under any hijab and comes back.
+- [ ] Ages 6-8: every tab has a short label under its icon. Labels fit at 18 and at 130% text size (or the row scrolls). Nothing is cut off.
 - [ ] Every layer has 3-6 options. Skin has 4-6 tones.
 - [ ] No green in the screen chrome. Colours match 6.1.
 - [ ] Every tap target is at least 48 (72 for ages 3-5). Gaps at least 8.
@@ -616,7 +737,11 @@ All targets are at least 48. Ages 3-5: at least 72. Gaps are at least 8. Tab row
 - [ ] Keep my avatar is the default in the Start again sheet. Back and tapping outside also keep.
 - [ ] After Start again, Undo brings the old look back. The saved avatar on the device is unchanged until Save.
 - [ ] Ages 3-5: Start again has an icon and audio, and no words.
-- [ ] Delete all data is only reachable after the worded-sum gate (PR #16 section 3b). A new random question each time. The answer is never shown or spoken.
-- [ ] In the delete confirm box, Cancel is the default and has focus. The danger button is deep rose with a white label.
-- [ ] Delete all data removes the avatar and the undo list. Success and error messages appear as in 6.7.5.
+- [ ] Delete all data is only reachable after the final gate (6.7): 3-second hold on the Grown-ups padlock (top-trailing corner), then a multiplication in words (13-49 × 6-9) on the in-app number pad. A new random question each time. The answer is never shown or spoken. No system keyboard, no autofill, key presses never logged.
+- [ ] After 3 wrong answers: 60-second wait with "Please ask a grown-up to try again in a minute", no countdown, and the wait survives a restart.
+- [ ] The gate is asked again after leaving the area or backgrounding the app. Same gate for all ages. No PIN.
+- [ ] There are two confirm screens. The second says "This deletes everything on this device. It cannot be undone." Cancel is clear and is the default.
+- [ ] Delete all data clears the age band, avatar choices, stars and progress, settings, downloaded or cached content and local logs, keeps only the gate wait time, works offline, and goes back to first run.
+- [ ] In both delete confirm screens, Cancel is the default and has focus. The danger button is deep rose with a white label.
+- [ ] Success and error messages appear as in 6.7.5.
 - [ ] Avatar choices are stored on the device only, never uploaded, and no account is needed. Check with the network off and with a network monitor.

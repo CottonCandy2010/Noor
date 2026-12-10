@@ -73,7 +73,7 @@ body{{background:#fff;font-family:"Nunito",sans-serif;color:{TEXT}}}
 .ground{{position:absolute;left:50%;transform:translateX(-50%);width:150px;height:16px;border-radius:50%;background:rgba(36,44,121,.12)}}
 .tab{{width:56px;height:56px;border-radius:20px;background:{TINT};color:{INDIGO};display:flex;align-items:center;justify-content:center;position:relative;flex:none}}
 .tab.sel{{background:{INDIGO};color:{GOLD}}}
-.tab.sel:after{{content:"";position:absolute;bottom:-9px;left:50%;margin-left:-5px;width:10px;height:10px;border-radius:5px;background:{INDIGO}}}
+.tab.sel.dot:after{{content:"";position:absolute;bottom:-9px;left:50%;margin-left:-5px;width:10px;height:10px;border-radius:5px;background:{INDIGO}}}
 .tile{{background:{TINT};border-radius:22px;display:flex;align-items:center;justify-content:center;position:relative;border:4px solid transparent;overflow:visible}}
 .tile.sel{{background:{GLOW};border-color:{INDIGO}}}
 .tile .badge{{position:absolute;top:-10px;right:-10px;background:{INDIGO};color:{GOLD};border-radius:50%;display:flex;align-items:center;justify-content:center;border:3px solid {BG}}}
@@ -126,37 +126,42 @@ def screen_68(state="normal"):
     h += '<div class="abs" style="left:16px;top:48px">' + round_btn("back", 56, "ind", "Back") + '</div>'
     h += '<div class="abs h" style="left:0;right:0;top:56px;text-align:center;font-size:32px;font-weight:800">My avatar</div>'
     h += '<div class="abs" style="right:16px;top:48px">' + round_btn("speaker", 56, "ind", "Hear instructions") + '</div>'
-    extra = ""; dtop, dh = 62, 228
+    extra = ""; dtop, dh = 52, 206
     if state == "normal":
         extra = f'<div class="abs pill" style="left:12px;top:12px;background:{TINT};color:{INDIGO};font-weight:800;font-size:20px;padding:8px 16px 8px 12px">{ic("hide",24,INDIGO,2.2)} Hair is under the hijab</div>'
     if state == "error":
         extra = f'<div class="abs" style="left:12px;right:12px;top:12px;background:{ERRBG};color:{ERRFG};border-radius:20px;padding:8px 12px;display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;line-height:1.1">{ic("bang",30,ERRFG,2.6)}<span>Could not load that one. Tap it to try again.</span></div>'
-        dtop, dh = 80, 212
+        dtop, dh = 62, 196
     if sk:
-        h += f'<div class="stage" style="left:16px;top:112px;width:358px;height:300px"><div class="ground" style="bottom:10px"></div><div class="abs skel" style="left:127px;top:40px;width:104px;height:236px;border-radius:52px 52px 30px 30px"></div></div>'
+        h += f'<div class="stage" style="left:16px;top:112px;width:358px;height:272px"><div class="ground" style="bottom:10px"></div><div class="abs skel" style="left:127px;top:40px;width:104px;height:236px;border-radius:52px 52px 30px 30px"></div></div>'
     else:
-        h += stage(cfg, 16, 112, 358, 300, dh, extra, doll_top=dtop)
-    h += '<div class="abs" style="left:28px;top:346px">' + round_btn("undo", 56, "sec", "Undo") + '</div>'
-    h += '<div class="abs" style="right:28px;top:346px">' + round_btn("dice", 56, "sec", "Surprise me") + '</div>'
-    tabs = "".join(f'<div class="tab{" sel" if t==layer else ""}" role="tab" aria-selected="{str(t==layer).lower()}" aria-label="{TAB_NAME[t]}">{ic(t, 30, "currentColor", 2.2)}</div>' for t in TABS)
-    if sk:
-        tabs = "".join('<div class="tab skel"></div>' for t in TABS)
-    h += f'<div class="abs" style="left:7px;top:424px;display:flex;gap:8px">{tabs}</div>'
+        h += stage(cfg, 16, 112, 358, 272, dh, extra, doll_top=dtop)
+    h += '<div class="abs" style="left:28px;top:318px">' + round_btn("undo", 56, "sec", "Undo") + '</div>'
+    h += '<div class="abs" style="right:28px;top:318px">' + round_btn("dice", 56, "sec", "Surprise me") + '</div>'
+    def tab68(t, sk=False):
+        if sk:
+            return '<div style="width:56px;display:flex;flex-direction:column;align-items:center;gap:4px"><div class="tab skel"></div><div class="skel" style="width:40px;height:18px;border-radius:9px"></div></div>'
+        sel = t == layer
+        return (f'<div style="width:56px;display:flex;flex-direction:column;align-items:center;gap:4px" role="tab" aria-selected="{str(sel).lower()}" aria-label="{TAB_NAME[t]}">'
+                f'<div class="tab{" sel" if sel else ""}" style="width:56px;height:52px">{ic(t, 28, "currentColor", 2.2)}</div>'
+                f'<div style="font-size:18px;line-height:22px;font-weight:800;color:{INDIGO};white-space:nowrap;{"text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:3px" if sel else ""}">{TAB_NAME[t]}</div></div>')
+    tabs = "".join(tab68(t, sk) for t in TABS)
+    h += f'<div class="abs" style="left:7px;top:392px;display:flex;gap:8px">{tabs}</div>'
     names = {"skin": "Skin", "hair": "Hair", "headwear": "Head", "top": "Top", "bottom": "Legs", "accessory": "Extras"}
     sel_label = dict((o[0], o[1]) for o in opts).get(sel_id, "")
     if sk:
-        h += '<div class="abs skel" style="left:20px;top:494px;width:200px;height:30px;border-radius:15px"></div>'
+        h += '<div class="abs skel" style="left:20px;top:482px;width:200px;height:30px;border-radius:15px"></div>'
     else:
-        h += f'<div class="abs" style="left:20px;top:486px;right:20px;display:flex;align-items:baseline;gap:10px"><span class="h" style="font-size:26px;font-weight:800">{names[layer]}</span><span style="font-size:20px;font-weight:800;color:{TEXT}">{sel_label}</span></div>'
+        h += f'<div class="abs" style="left:20px;top:476px;right:20px;display:flex;align-items:baseline;gap:10px"><span class="h" style="font-size:26px;font-weight:800">{names[layer]}</span><span style="font-size:20px;font-weight:800;color:{TEXT}">{sel_label}</span></div>'
     tiles = ""
     for o in opts:
         tiles += tile(layer, o, (o[0] == sel_id) and not sk, 82, cfg, skel=sk, err=(state == "error" and o[0] == "hijab-indigo"))
-    h += f'<div class="abs" style="left:16px;top:532px;width:358px;display:grid;grid-template-columns:repeat(4,82px);gap:10px 10px;justify-content:space-between">{tiles}</div>'
+    h += f'<div class="abs" style="left:16px;top:518px;width:358px;display:grid;grid-template-columns:repeat(4,82px);gap:10px 10px;justify-content:space-between">{tiles}</div>'
     if state == "loading":
-        h += f'<div class="abs btn" style="left:16px;right:16px;top:716px;height:64px;background:#C9CAD3;color:{TEXT};font-family:\'Baloo Bhaijaan 2\';font-weight:700;font-size:24px">Loading…</div>'
+        h += f'<div class="abs btn" style="left:16px;right:16px;top:712px;height:64px;background:#C9CAD3;color:{TEXT};font-family:\'Baloo Bhaijaan 2\';font-weight:700;font-size:24px">Loading…</div>'
         h += f'<div class="abs pill" style="left:92px;top:236px;background:{INDIGO};color:{GOLD};padding:10px 18px;font-weight:800;font-size:20px;z-index:4">{ic("star",22,GOLD,1)}{ic("star",26,GOLD,1)}{ic("star",22,GOLD,1)}&nbsp;Getting ready</div>'
     else:
-        h += f'<div class="abs btn ind" style="left:16px;right:16px;top:716px;height:64px;color:#fff;font-family:\'Baloo Bhaijaan 2\';font-weight:700;font-size:24px;gap:10px">{ic("star",28,GOLD,1)} Save</div>'
+        h += f'<div class="abs btn ind" style="left:16px;right:16px;top:712px;height:64px;color:#fff;font-family:\'Baloo Bhaijaan 2\';font-weight:700;font-size:24px;gap:10px">{ic("star",28,GOLD,1)} Save</div>'
     if state == "firstrun":
         h += f'<div class="abs" style="left:34px;top:488px;width:270px;background:{INDIGO};color:#fff;border-radius:22px;padding:10px 14px;font-weight:800;font-size:20px;display:flex;gap:10px;align-items:center;z-index:6;box-shadow:0 6px 18px rgba(36,44,121,.35)">{ic("speaker",26,GOLD,2)}<span>Pick your skin tone</span><div class="abs" style="left:34px;top:-8px;width:16px;height:16px;background:{INDIGO};transform:rotate(45deg)"></div></div>'
     h += '<div class="home"></div>'
@@ -203,7 +208,7 @@ def screen_912():
          + f'<div class="abs" style="left:158px;bottom:10px;display:flex;gap:8px">{btns}</div></div>'
     h += st
     # tabs 52
-    tabs = "".join(f'<div class="tab{" sel" if t==layer else ""}" style="width:52px;height:52px;border-radius:18px" role="tab" aria-label="{TAB_NAME_912[t]}">{ic(t,28,"currentColor",2.2)}</div>' for t in TABS)
+    tabs = "".join(f'<div class="tab{" sel dot" if t==layer else ""}" style="width:52px;height:52px;border-radius:18px" role="tab" aria-label="{TAB_NAME_912[t]}">{ic(t,28,"currentColor",2.2)}</div>' for t in TABS)
     h += f'<div class="abs" style="left:16px;top:392px;width:358px;display:flex;justify-content:space-between">{tabs}</div>'
     h += f'<div class="abs" style="left:20px;top:458px;right:20px;display:flex;align-items:baseline;justify-content:space-between"><span class="h" style="font-size:26px;font-weight:800">Top</span><span style="font-size:18px;font-weight:700;color:{TEXT}">Choose 1 of 6</span></div>'
     cells = ""

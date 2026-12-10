@@ -46,17 +46,22 @@ def dim():
 def base_builder(show_reset=True):
     h = header()
     chip = f'<div class="abs pill" style="left:12px;top:12px;background:{TINT};color:{I};font-weight:800;font-size:20px;padding:8px 16px 8px 12px">{ic("hide",24,I,2.2)} Hair is under the hijab</div>'
-    h += G.stage(DRESSED, 16, 112, 358, 300, 212, chip, doll_top=80)
+    h += G.stage(DRESSED, 16, 112, 358, 272, 196, chip, doll_top=62)
     if show_reset:
         h += '<div class="abs" style="right:28px;top:124px">' + G.round_btn("reset", 56, "sec", "Start again") + '</div>'
-    h += '<div class="abs" style="left:28px;top:346px">' + G.round_btn("undo", 56, "sec", "Undo") + '</div>'
-    h += '<div class="abs" style="right:28px;top:346px">' + G.round_btn("dice", 56, "sec", "Surprise me") + '</div>'
-    tabs = "".join(f'<div class="tab{" sel" if t=="headwear" else ""}">{ic(t,30,"currentColor",2.2)}</div>' for t in G.TABS)
-    h += f'<div class="abs" style="left:7px;top:424px;display:flex;gap:8px">{tabs}</div>'
-    h += f'<div class="abs" style="left:20px;top:486px;display:flex;align-items:baseline;gap:10px"><span class="h" style="font-size:26px;font-weight:800">Head</span><span style="font-size:20px;font-weight:800">Lilac hijab</span></div>'
+    h += '<div class="abs" style="left:28px;top:318px">' + G.round_btn("undo", 56, "sec", "Undo") + '</div>'
+    h += '<div class="abs" style="right:28px;top:318px">' + G.round_btn("dice", 56, "sec", "Surprise me") + '</div>'
+    def tab68(t):
+        sel = t == "headwear"
+        return (f'<div style="width:56px;display:flex;flex-direction:column;align-items:center;gap:4px">'
+                f'<div class="tab{" sel" if sel else ""}" style="width:56px;height:52px">{ic(t, 28, "currentColor", 2.2)}</div>'
+                f'<div style="font-size:18px;line-height:22px;font-weight:800;color:{I};white-space:nowrap;{"text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:3px" if sel else ""}">{G.TAB_NAME[t]}</div></div>')
+    tabs = "".join(tab68(t) for t in G.TABS)
+    h += f'<div class="abs" style="left:7px;top:392px;display:flex;gap:8px">{tabs}</div>'
+    h += f'<div class="abs" style="left:20px;top:476px;display:flex;align-items:baseline;gap:10px"><span class="h" style="font-size:26px;font-weight:800">Head</span><span style="font-size:20px;font-weight:800">Lilac hijab</span></div>'
     tiles = "".join(G.tile("headwear", o, o[0] == "hijab-lilac", 82, DRESSED) for o in D.HEAD)
-    h += f'<div class="abs" style="left:16px;top:532px;width:358px;display:grid;grid-template-columns:repeat(4,82px);gap:10px;justify-content:space-between">{tiles}</div>'
-    h += f'<div class="abs btn ind" style="left:16px;right:16px;top:716px;height:64px;color:#fff;font-family:\'Baloo Bhaijaan 2\';font-weight:700;font-size:24px;gap:10px">{ic("star",28,GOLD,1)} Save</div>'
+    h += f'<div class="abs" style="left:16px;top:518px;width:358px;display:grid;grid-template-columns:repeat(4,82px);gap:10px;justify-content:space-between">{tiles}</div>'
+    h += f'<div class="abs btn ind" style="left:16px;right:16px;top:712px;height:64px;color:#fff;font-family:\'Baloo Bhaijaan 2\';font-weight:700;font-size:24px;gap:10px">{ic("star",28,GOLD,1)} Save</div>'
     h += '<div class="home"></div>'
     return f'<div class="phone">{h}</div>'
 
@@ -94,7 +99,8 @@ def delete_confirm():
     card = f'''<div class="abs" style="left:24px;right:24px;top:250px;background:{BG};border-radius:32px;border:4px solid {DANGER};z-index:21;padding:26px 22px 22px;display:flex;flex-direction:column;align-items:center">
 <div style="width:64px;height:64px;border-radius:50%;background:{ERRBG};display:flex;align-items:center;justify-content:center">{ic("trash",36,DANGER,2.2)}</div>
 <div class="h" style="font-size:30px;font-weight:800;margin-top:10px">Delete all data?</div>
-<div style="font-size:18px;line-height:1.3;text-align:center;margin-top:8px">This deletes everything Noor has saved on this device, including the avatar. You cannot undo this.</div>
+<div style="font-size:18px;font-weight:800;color:{DANGER};margin-top:2px">Second confirm</div>
+<div style="font-size:18px;line-height:1.3;text-align:center;margin-top:8px">This deletes everything on this device. It cannot be undone.</div>
 <div style="display:flex;flex-direction:column;gap:12px;width:100%;margin-top:22px">
 <div class="btn sec" style="height:56px;font-family:'Baloo Bhaijaan 2';font-weight:700;font-size:20px;box-shadow:0 0 0 3px {GOLD},0 0 0 5px {I}">Cancel</div>
 <div class="btn" style="height:56px;background:{DANGER};color:#fff;font-family:'Baloo Bhaijaan 2';font-weight:700;font-size:20px;gap:10px">{ic("trash",24,"#fff",2.4)} Delete all data</div></div>
