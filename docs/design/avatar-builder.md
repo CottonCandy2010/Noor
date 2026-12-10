@@ -4,6 +4,7 @@
 **Issue:** #8 Paper-doll avatar builder design
 **Owner:** UI/UX Designer
 **Stack (proposed, not yet approved):** Expo (React Native, TypeScript)
+**Revision:** follow-up for Security's changes on PR #20: "Start again" (6.6), parent-only "Delete all data" (6.7), and on-device storage (7 and 9).
 **Brand:** Noor Design System (Notion, Bot Studio). Blue/indigo and gold. **Never green in the app's own screens.**
 
 Mockups (390 x 844 points, drawn with placeholder shapes, not final art):
@@ -15,6 +16,7 @@ Mockups (390 x 844 points, drawn with placeholder shapes, not final art):
 | `docs/design/mockups/avatar-9-12.svg` | Ages 9-12, more reading |
 | `docs/design/mockups/avatar-states.svg` | First time, loading, layer error, saved |
 | `docs/design/mockups/avatar-options.svg` | Layout options A, B and C |
+| `docs/design/mockups/avatar-reset-delete.svg` (and `.png`) | Start again button and confirm, Delete all data confirm, success and error (6.6, 6.7) |
 
 The `.svg` files hold the same picture as the PNG files (PNG files are not in the repo, see `docs/design/mockups/README.md`). Source: `docs/design/mockups/src/`.
 
@@ -254,6 +256,10 @@ See `avatar-9-12.svg`.
 | `SavedSheet` | full | See 6.4 |
 | `LayerErrorBanner` | 6-12 | Rose fill, deep rose text, icon |
 | `IdeaChip` (9-12) | 18 text | Warning-amber fill, indigo text, can be closed |
+| `StartAgainButton` | 72 / 56 / 48 round | Secondary style. Icon: a circular arrow around a small star. See 6.6. Not shown when the avatar is already the default |
+| `StartAgainConfirm` (sheet) | two big buttons | See 6.6 |
+| `DangerButton` (grown-ups only) | 56 high | Deep rose fill `#8E1E45`, white label (8.67:1). Always paired with a plain **Cancel** button, which is the default. See 6.7 |
+| `GrownUpGate` | full | The worded-sum task from PR #16 section 3b. See 6.7 |
 
 Built on the shared button styles in the Noor Design System. Press = Pressed Indigo and a small shrink. Focus = 3 px gold outline with 2 px gap.
 
@@ -306,6 +312,8 @@ See `avatar-states.svg`.
 | **Empty part** (no options in manifest) | Tab greyed and skipped. Should never happen, so log it on the device | none |
 | **Saved / success** | Dim background. Card with the avatar on a glow, a teal-blue tick, "Saved!" (32) and "Your avatar is ready.", buttons **Done** and **Keep editing**. Ages 3-5: no words, a big tick and a big pencil button. One gentle star burst, once | "Saved!" |
 | **Unsaved changes** | Not shown as a state. See Back in 6.5 | none |
+| **Start again confirm** | Dim background. Sheet with the question and two buttons. **Keep my avatar** is the default. See 6.6 | 3-5 and 6-8: the question is read aloud |
+| **After Start again** | Avatar shows the default. Undo is enabled. A short note: "Started again. Tap undo to bring it back." (6-8 and 9-12 only, no words for 3-5). Fades after about 3 seconds. No timer is shown | "Started again." |
 
 ### 6.5 What every tap does
 
@@ -329,6 +337,109 @@ See `avatar-states.svg`.
 | **Phone back (Android) / swipe back (iOS)** | Same as Back |
 | **Tap the layer error tile** | Tries to load that layer again |
 | **Tap the idea chip** (9-12) | Shows a one-line prompt. No change to the avatar. The X closes it |
+| **Start again** | Opens the Start again confirm sheet. Nothing changes yet. See 6.6 |
+| **Keep my avatar** (Start again sheet) | Closes the sheet. No change. This is the default action |
+| **Yes, start again** (Start again sheet) | Puts the avatar on screen back to the default. The old look goes on the undo list as one step. The saved avatar on the device changes only when the child taps Save. See 6.6 |
+| **Grown-ups / Delete all data** | Not on the child screen. See 6.7 |
+
+## 6.6 "Start again" (reset to the default avatar)
+
+Requested by Security on PR #20.
+
+**What it does.** Puts the avatar back to the default: `skin-3`, plain white base clothes, no hair, no headwear, no accessory. It is a child's action, so it is **not** behind the grown-up gate.
+
+**Where it is.** A small secondary round button in the **top-right corner of the stage**. It is away from Undo and Surprise-me (bottom corners) and away from Save. It is plain, not bright. For ages 9-12 the "Your look" list is on the right of the stage, so the button sits above that list in the top-right corner.
+
+**Confirm step.** Always asked. Tapping Start again opens a sheet. Nothing changes until the child confirms.
+
+**Undoable.** Yes. The old look is pushed on the undo list as one step. Undo brings it back. This fits because the undo list already exists (6.5).
+
+**Saved or not.** Start again changes the avatar **on screen** only. The saved avatar on the device changes only when the child taps **Save**. If the child goes Back without saving, the normal Back rule applies (6.5). So a mistaken reset can always be undone, or simply not saved.
+
+**When the avatar is already the default.** The button is hidden (or disabled). There is nothing to reset.
+
+| Age band | Button on stage | Confirm sheet: question | Buttons on the sheet | After confirming |
+| --- | --- | --- | --- | --- |
+| **3-5** | 72 round, icon only, no text. Audio on tap: "Start again?" | No words. A picture of the default avatar with a circular arrow. Audio: "Start again? Your avatar will go back to the first one." | **Keep my avatar**: 88 high, secondary, back-arrow icon, on the left, gets focus first. **Yes, start again**: 88 high, indigo, circular-arrow icon, on the right | Audio: "Started again." Undo (72) is enabled |
+| **6-8** | 56 round, icon only | "Start again?" (32). "Your avatar will go back to the first one. You can undo it." (20) | **Keep my avatar** (secondary, default focus) and **Yes, start again** (indigo), 64 high each | Note "Started again. Tap undo to bring it back." |
+| **9-12** | 48 round, icon only | "Start again?" (28). "This puts your avatar back to the first look. You can undo it." (18) | **Keep my avatar** (secondary, default focus) and **Yes, start again** (indigo), 56 high each | Same note |
+
+Other rules:
+- Closing the sheet any other way (Back, tap outside, phone back) = **Keep my avatar**.
+- Start again is not a danger button. It is easy to undo, so it uses normal indigo, not rose.
+- No guilt text. No "Are you sure you want to lose your lovely avatar?".
+- It never deletes anything from the device by itself.
+
+## 6.7 Parent-only "Delete all data" (behind the grown-up gate)
+
+Requested by Security on PR #20. **This is not on the child's avatar builder screen.** It lives in the Grown-ups area, which is reached from the home screen. We do not design the whole Grown-ups area here. We only specify this one option and the gate in front of it.
+
+**Source of the gate.** [PR #16](https://github.com/CottonCandy2010/Noor/pull/16), `docs/PRIVACY-CHECKLIST.md`, **section 3b "Recommended grown-up gate for Noor"**. What 3b says, in short:
+- A sum written in words, typed as a number. Example given there: "Type the answer to forty-two minus seventeen". A new random question each time.
+- Do not show the answer, read it aloud, or give hints. Screen-reader labels read the question, never the answer.
+- After 3 wrong answers, go back to the home screen with a calm message. No timers, no countdowns, no scary wording.
+- Ask again every time someone opens the grown-up area, and after the app has been in the background. Do not "remember" the gate for long.
+- The gate works fully offline and sends no data.
+- "Delete all data" is listed as one of the things that goes behind the gate.
+- A small, plain "Grown-ups" button, not bright or animated.
+
+PR #16 section 1 also says: "There is one clear 'delete all data' button in the parent area. It also deletes any server copy."
+
+Note: the home screen spec (PR #19) still marks its padlock gate as a placeholder. This spec follows PR #16 section 3b, as Security asked. The team should agree one gate for the whole app.
+
+### 6.7.1 Flow
+
+1. Grown-up taps the plain **Grown-ups** button (home screen).
+2. **Grown-up gate:** a sum in words, answer typed as a number.
+3. Grown-ups area: **Delete all data** is one clear button, in the danger style.
+4. **Confirm box** (6.7.3).
+5. Success or error (6.7.5).
+
+### 6.7.2 The gate screen
+- Question in words, for example the one in PR #16: "Type the answer to forty-two minus seventeen".
+- A number field for the answer.
+- Buttons: **Cancel** (secondary) and **Continue** (indigo).
+- Wrong answer: PR #16 says that after 3 wrong answers the app goes back to the home screen with a calm message. It does not say what happens after one or two wrong answers. Proposed: a calm line "Not quite. Try another one." and a new random question. **[PLACEHOLDER]** for Security to confirm.
+- The screen reader reads the question. It never reads or hints the answer.
+- No timer.
+- Child-facing wording if a child lands here: "This part is for grown-ups. Ask a grown-up to help." (PR #16 section 3b.)
+
+### 6.7.3 Confirm box
+
+| Part | Wording |
+| --- | --- |
+| Title | **Delete all data?** |
+| Text | "This deletes everything Noor has saved on this device, including the avatar. You cannot undo this." |
+| Default button | **Cancel**. Secondary style (mid-tint fill, indigo outline and text). It is on the **left**, it has focus when the box opens, and it is what Back, Escape and tapping outside do |
+| Danger button | **Delete all data**. Deep rose fill `#8E1E45`, white label (8.67:1). On the **right**, not focused. Needs its own tap |
+| Size | Buttons at least 48 high, 56 is better. Gap at least 8 |
+
+Layout: on a phone the two buttons stack if they do not fit side by side. Cancel stays first (top or left).
+
+### 6.7.4 What gets deleted
+- The saved avatar (`AvatarConfig`) on the device.
+- The undo and redo list in memory.
+- Everything else Noor saves on the device, such as the age band chosen in setup and settings. The full list of what Noor stores must be agreed with Security and checked against the privacy checklist (issue #9). This spec does not list it.
+- Any server copy, as PR #16 section 1 says. **The avatar builder has no server copy**, because it never uploads.
+- **Not deleted:** the app itself and the bundled art and sounds.
+- After deleting, the app is like a fresh install. The avatar is the default. The next start shows the first-run setup again.
+
+### 6.7.5 States
+
+| State | What the grown-up sees |
+| --- | --- |
+| **Deleting** | Danger button shows a small spinner and "Deleting…". Both buttons ignore taps until it finishes |
+| **Success** | Teal-blue tick (`#CFEAF7` / `#0E4F6E`) and "All data on this device has been deleted." Button: **Done**, goes to the first-run screen. No star burst, no celebration |
+| **Error** | Rose banner (`#FBDCE4` / `#8E1E45`): "Could not delete. Please try again." Buttons: **Try again** and **Cancel**. The data is kept as it was, if the delete did not finish. If part was deleted, say so plainly: "Some data could not be deleted. Please try again." The grown-up can retry |
+| **Cancel** | Nothing is deleted. Back to the Grown-ups area |
+
+Delete should be **all or nothing**. If part of the data cannot be deleted, show the "Some data could not be deleted" message. Coder to confirm how the local store behaves.
+
+### 6.7.6 Rules
+- No child can reach this option without passing the gate.
+- Never ask the child to confirm deleting.
+- No countdown on the danger button. No "type DELETE to confirm". Simple and calm.
+- No dark pattern: the option is easy to find for a grown-up, and Cancel is always the default.
 
 ## 7. Data model sketch (TypeScript)
 
@@ -344,7 +455,7 @@ export type ChoosableLayer = Exclude<LayerId, 'body'>;
 
 export type AgeBand = '3-5' | '6-8' | '9-12'; // set by the parent in setup, not by the child
 
-// What we save on the device. Small. No personal details.
+// What we save. ON THE DEVICE ONLY. Never uploaded. No account needed.
 export interface AvatarConfig {
   schemaVersion: 1;
   skin: string;              // required, e.g. 'skin-3'
@@ -357,6 +468,16 @@ export interface AvatarConfig {
 }
 
 // One entry in avatar/manifest.json
+export const DEFAULT_AVATAR: Omit<AvatarConfig, 'updatedAt'> = {
+  schemaVersion: 1,
+  skin: 'skin-3',
+  top: null,
+  bottom: null,
+  hair: null,
+  headwear: null,
+  accessory: null,
+};
+
 export interface AvatarOption {
   id: string;                // equals the file name, e.g. 'hijab-lilac'
   layer: ChoosableLayer;
@@ -391,7 +512,11 @@ export function resolveLayers(cfg: AvatarConfig, m: AvatarManifest): string[] {
 ```
 
 **Rules for Coder**
+- **Avatar choices are stored on the device only.** They are **never uploaded**. **No account is needed.** This matches the privacy section (9).
 - Save with a local store only (for example AsyncStorage). **No network call.** No analytics event may carry avatar choices.
+- `updatedAt` is kept on the device only. It is not sent anywhere.
+- **Start again** replaces the working `AvatarConfig` with `DEFAULT_AVATAR` (skin-3, all else `null`) and pushes the old one on the undo list. It does not write to storage. Only **Save** writes.
+- **Delete all data** removes the stored `AvatarConfig` and clears the undo list. See 6.7.4.
 - If a saved id is not in the manifest (retired or removed), fall back to the default for that layer. Never crash.
 - Undo list is in memory only (up to 20 `AvatarConfig` copies).
 - Preload the 7 images in the current config first, then thumbnails for the selected tab, then other tabs when idle.
@@ -426,8 +551,16 @@ All targets are at least 48. Ages 3-5: at least 72. Gaps are at least 8. Tab row
 - Skin tile: "Skin tone 3 of 6, selected".
 - Stage: one image with label "Your avatar: skin tone 3, indigo kurta, lilac hijab, cream shalwar". The label updates after each change. Announce "Hair hidden under hijab" when it happens.
 - Buttons: "Back", "Undo", "Redo", "Surprise me, picks hair, clothes and extras", "Save".
-- Order of focus: Back, Hear instructions, stage, Undo, Redo, Surprise me, tabs, grid, Save.
+- Start again button: "Start again. Puts your avatar back to the first look."
+- Start again sheet: takes focus. Announces the question. Focus starts on **Keep my avatar**. Buttons: "Keep my avatar", "Yes, start again". After confirming: announce "Started again. Tap undo to bring it back."
+- Grown-up gate: reads the question in words. **Never** reads, shows or hints the answer (PR #16 section 3b).
+- Delete confirm box: announces "Delete all data?" and the text. Focus starts on **Cancel**. Danger button label: "Delete all data. This cannot be undone."
+- Order of focus: Back, Hear instructions, Start again, stage, Undo, Redo, Surprise me, tabs, grid, Save.
 - The Saved sheet takes focus and announces "Saved. Your avatar is ready."
+
+### 8.7 Colour of the danger button
+- Deep rose `#8E1E45` with white text: 8.67:1 (AAA). Calculated with the same method as the design system.
+- Danger is never shown by colour alone: the button says "Delete all data".
 
 ### 8.6 Other
 - Respect "Reduce motion": no star burst, no pulse, no shrink. Use a plain fade.
@@ -439,9 +572,10 @@ All targets are at least 48. Ages 3-5: at least 72. Gaps are at least 8. Tab row
 
 - The avatar is **a drawing instead of a photo**. The app never asks for a photo, the camera or the photo library here.
 - No real faces. Avatar art is original (made in ChatGPT, assembled in Canva). No copyrighted characters, logos or patterns.
-- The avatar is saved **on the device only** and is **not sent anywhere** (issue #8 asks Security Analyst to confirm). Skin tone and headwear can show a child's background or faith, so they must never go into analytics, logs or crash reports.
+- **Avatar choices are stored on the device only. They are never uploaded. No account is needed.** The app works offline. (Issue #8 asks the Security Analyst to confirm.)
+- Skin tone and headwear can show a child's background or faith, so they must never go into analytics, logs or crash reports.
+- A grown-up can delete everything Noor saved on the device with **Delete all data**, behind the grown-up gate (6.7).
 - No name or nickname field on this screen.
-- No account needed to use the builder.
 - Check this screen against the privacy checklist (issue #9) and the privacy notice work (issue #12) before launch.
 
 ## 10. No dark patterns
@@ -478,3 +612,11 @@ All targets are at least 48. Ages 3-5: at least 72. Gaps are at least 8. Tab row
 - [ ] Saved on the device only. No network call from this screen.
 - [ ] No paid items, timers, streaks or random unlocks.
 - [ ] Reduce motion respected.
+- [ ] Start again is on the stage, away from Save. It always asks first.
+- [ ] Keep my avatar is the default in the Start again sheet. Back and tapping outside also keep.
+- [ ] After Start again, Undo brings the old look back. The saved avatar on the device is unchanged until Save.
+- [ ] Ages 3-5: Start again has an icon and audio, and no words.
+- [ ] Delete all data is only reachable after the worded-sum gate (PR #16 section 3b). A new random question each time. The answer is never shown or spoken.
+- [ ] In the delete confirm box, Cancel is the default and has focus. The danger button is deep rose with a white label.
+- [ ] Delete all data removes the avatar and the undo list. Success and error messages appear as in 6.7.5.
+- [ ] Avatar choices are stored on the device only, never uploaded, and no account is needed. Check with the network off and with a network monitor.
