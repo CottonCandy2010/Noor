@@ -138,6 +138,7 @@ if __name__ == "__main__":
     open(html, "w").write(G.wrap(sheet(), 1716, 790))
     png = os.path.join(OUT, "avatar-reset-delete.png")
     chrome = shutil.which("google-chrome") or shutil.which("chromium")
-    subprocess.run([chrome, "--headless=new", "--no-sandbox", "--disable-gpu", "--hide-scrollbars", "--force-device-scale-factor=2",
+    G.require_font_sha256(os.path.join(BUILD, "BalooBhaijaan2.ttf"))
+    subprocess.run([chrome, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--force-device-scale-factor=2",
                     "--window-size=1716,790", f"--screenshot={png}", "file://" + html], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     print(png)

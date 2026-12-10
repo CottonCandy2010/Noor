@@ -14,6 +14,6 @@ python3 gen_avatar_mockups.py ..      # writes avatar-*.png in docs/design/mocku
 python3 make_svg.py ..                # writes avatar-*.svg
 ```
 
-Needs Python 3, Pillow (`pip install pillow`) and Google Chrome or Chromium. The script downloads the free Baloo Bhaijaan 2 font (SIL Open Font Licence) into `_build/`. Nunito must be installed on the computer (also free, OFL).
+Needs Python 3, Pillow (`pip install -r requirements.txt`, which installs Pillow==13.0.0) and Google Chrome or Chromium. The script downloads Baloo Bhaijaan 2 (SIL Open Font Licence) from a pinned google/fonts commit into `_build/` and checks its SHA-256. Nunito must be installed on the computer (also free, OFL).
 
 `src/doll.py` draws the placeholder doll, in the same seven-layer order as the spec.

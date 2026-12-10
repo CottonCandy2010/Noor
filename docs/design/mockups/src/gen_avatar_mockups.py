@@ -4,7 +4,7 @@ Layout is 390x844 (points). PNGs are rendered at 2x (780x1688) for sharpness.
 Run:  python3 gen_avatar_mockups.py [outdir]
 Needs: python3, google-chrome (or chromium). Placeholder shapes only: see doll.py.
 """
-import os, subprocess, sys, urllib.request, shutil
+import hashlib, os, subprocess, sys, urllib.request, shutil
 sys.path.insert(0, os.path.dirname(__file__))
 import doll as D
 
@@ -13,14 +13,43 @@ OUT = os.path.abspath(OUT)
 BUILD = os.path.join(OUT, "_build")
 os.makedirs(BUILD, exist_ok=True)
 
-# --- font: Baloo Bhaijaan 2 (OFL). Downloaded once, not committed. ---
+# --- font: Baloo Bhaijaan 2 (OFL). Pinned commit, not the main branch. ---
+FONT_COMMIT = "d3d979f3d55ff92d8c696a63f337defb5c84f64e"
+FONT_URL = (
+    "https://github.com/google/fonts/raw/"
+    + FONT_COMMIT
+    + "/ofl/baloobhaijaan2/BalooBhaijaan2%5Bwght%5D.ttf"
+)
+FONT_SHA256 = "3e9f07fbc796c0ddcb3e6e0aa26f9c86741d9f5b7f5cb72f4ed3c06e55a19336"
 FONT = os.path.join(BUILD, "BalooBhaijaan2.ttf")
+
+def require_font_sha256(path):
+    """Stop if the font file is missing or is not the pinned file."""
+    if not os.path.isfile(path):
+        sys.exit(f"error: Baloo Bhaijaan 2 is missing: {path}")
+    digest = hashlib.sha256()
+    with open(path, "rb") as handle:
+        for chunk in iter(lambda: handle.read(65536), b""):
+            digest.update(chunk)
+    got = digest.hexdigest()
+    if got != FONT_SHA256:
+        sys.exit(
+            "error: Baloo Bhaijaan 2 SHA-256 mismatch\n"
+            f"  file     {path}\n"
+            f"  expected {FONT_SHA256}\n"
+            f"  got      {got}\n"
+            f"  source   {FONT_URL}"
+        )
+
 if not os.path.exists(FONT):
-    url = "https://github.com/google/fonts/raw/main/ofl/baloobhaijaan2/BalooBhaijaan2%5Bwght%5D.ttf"
+    partial = FONT + ".partial"
     try:
-        urllib.request.urlretrieve(url, FONT)
+        urllib.request.urlretrieve(FONT_URL, partial)
     except Exception as e:
-        print("font download failed, falling back to system font:", e)
+        sys.exit(f"error: could not download Baloo Bhaijaan 2 from {FONT_URL}: {e}")
+    require_font_sha256(partial)
+    os.replace(partial, FONT)
+require_font_sha256(FONT)
 
 INDIGO, PRESSED, GOLD, DGOLD, GLOW, BG, TEXT = "#242C79", "#191F55", "#FED14B", "#F8B830", "#FEFAC2", "#FFFEF0", "#101436"
 TINT, MID = "#E5E6EF", "#D3D5E4"
@@ -284,7 +313,7 @@ def render(name, body, w, h, scale=2):
     open(html, "w").write(wrap(body, w, h))
     png = os.path.join(OUT, name + ".png")
     chrome = shutil.which("google-chrome") or shutil.which("chromium") or shutil.which("chromium-browser")
-    subprocess.run([chrome, "--headless=new", "--no-sandbox", "--disable-gpu", "--hide-scrollbars", "--default-background-color=FFFFFFFF",
+    subprocess.run([chrome, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--default-background-color=FFFFFFFF",
                     f"--force-device-scale-factor={scale}", f"--window-size={w},{h}", f"--screenshot={png}", "file://" + html],
                    check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     print("wrote", png)
