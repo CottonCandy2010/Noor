@@ -1,0 +1,73 @@
+/** Daily du'ā content — from authentic hadith collections (Muslim, Bukhari, Abu Dawud). */
+export const duas = [
+  {
+    title: 'Before eating',
+    arabic: 'بِسْمِ اللهِ',
+    transliteration: 'Bismillah',
+    meaning: 'In the name of Allah.',
+    source: 'Bukhari & Muslim',
+  },
+  {
+    title: 'After eating',
+    arabic: 'الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنَا وَسَقَانَا وَجَعَلَنَا مُسْلِمِينَ',
+    transliteration: "Alhamdulillahil-ladhi at'amana wa saqana wa ja'alana muslimin",
+    meaning: 'All praise is for Allah who fed us, gave us to drink, and made us Muslims.',
+    source: 'Abu Dawud',
+  },
+  {
+    title: 'Before sleeping',
+    arabic: 'بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا',
+    transliteration: 'Bismika Allahumma amutu wa ahya',
+    meaning: 'In Your name, O Allah, I die and I live.',
+    source: 'Bukhari',
+  },
+  {
+    title: 'Waking up',
+    arabic: 'الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ',
+    transliteration: "Alhamdulillahil-ladhi ahyana ba'da ma amatana wa ilayhin-nushur",
+    meaning: 'All praise is for Allah who gave us life after He caused us to die, and to Him is the resurrection.',
+    source: 'Bukhari',
+  },
+  {
+    title: 'Entering the home',
+    arabic: 'بِسْمِ اللهِ وَلَجْنَا وَبِسْمِ اللهِ خَرَجْنَا وَعَلَى اللهِ رَبِّنَا تَوَكَّلْنَا',
+    transliteration: 'Bismillahi walajna wa bismillahi kharajna wa alallahi Rabbina tawakkalna',
+    meaning: 'In the name of Allah we enter, in the name of Allah we leave, and upon our Lord we rely.',
+    source: 'Abu Dawud',
+  },
+  {
+    title: 'Seeking knowledge',
+    arabic: 'رَّبِّ زِدْنِي عِلْمًا',
+    transliteration: 'Rabbi zidni ilma',
+    meaning: 'My Lord, increase me in knowledge.',
+    source: 'Qur\'an 20:114',
+  },
+  {
+    title: 'When leaving home',
+    arabic: 'بِسْمِ اللهِ تَوَكَّلْتُ عَلَى اللهِ وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللهِ',
+    transliteration: 'Bismillahi tawakkaltu alallahi wa la hawla wa la quwwata illa billah',
+    meaning: 'In the name of Allah, I place my trust in Allah; there is no might nor power except with Allah.',
+    source: 'Abu Dawud & Tirmidhi',
+  },
+  {
+    title: 'Thanking Allah',
+    arabic: 'الْحَمْدُ لِلَّهِ عَلَى كُلِّ حَالٍ',
+    transliteration: 'Alhamdulillah ala kulli hal',
+    meaning: 'All praise is for Allah in every situation.',
+    source: 'Ibn Majah',
+  },
+  {
+    title: 'When you feel worried',
+    arabic: 'اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ',
+    transliteration: 'Allahumma inni a\'udhu bika minal-hammi wal-hazan',
+    meaning: 'O Allah, I seek refuge in You from worry and sadness.',
+    source: 'Bukhari',
+  },
+  {
+    title: 'Before studying',
+    arabic: 'اللَّهُمَّ انْفَعْنِي بِمَا عَلَّمْتَنِي وَعَلِّمْنِي مَا يَنْفَعُنِي',
+    transliteration: 'Allahumma infa\'ni bima allamtani wa allimni ma yanfa\'uni',
+    meaning: 'O Allah, benefit me with what You have taught me, and teach me what will benefit me.',
+    source: 'Tirmidhi',
+  },
+];

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Noor — a warm, playful Islamic learning app for kids." />
+    <meta name="theme-color" content="#0F8F6B" />
+    <!-- PWA: iOS specific tags -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Noor" />
+    <link rel="apple-touch-icon" href="/icons/noor-192.png" />
+    <!-- Apply saved theme BEFORE paint to prevent white flash in dark mode -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('noor-theme') || 'light';
+          if (saved === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800;900&family=Scheherazade+New:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- NOTE: the YouTube IFrame API script was removed. Nasheeds now plays
+         real audio files directly through an HTML5 <audio> element. -->
+    <title>Noor 🌙</title>
+    <!-- Register the service worker for PWA install + offline -->
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function () {
+          navigator.serviceWorker
+            .register('/sw.js')
+            .then(function (reg) {
+              console.log('Noor SW registered:', reg.scope);
+            })
+            .catch(function (err) {
+              console.error('SW failed:', err);
+            });
+        });
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

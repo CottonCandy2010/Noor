@@ -1,0 +1,14 @@
+{
+  "name": "noor",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Noor — Islamic learning app for kids",
+  "scripts": {
+    "build": "npm --prefix server ci && npm --prefix client ci && npm --prefix client run build",
+    "start": "npm --prefix server start",
+    "dev": "bash start.sh"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  }
+}
